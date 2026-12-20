@@ -576,3 +576,5 @@ Sıradaki işler de bu verinin üstüne kurulu: gerçek fotoğraflarla okuma ve 
 - Zheng, C. ve ark. (2024). ProcessBench: Identifying process errors in mathematical reasoning. arXiv:2412.06559.
 - MEB Türkiye Yüzyılı Maarif Modeli matematik öğretim programları: tymm.meb.gov.tr
 - FERMAT, ScratchMath, MalruleLib, McMining, MathEDU (arXiv:2505.18056), arXiv:2405.05144, AACL 2026 (aclanthology.org/2026.aacl-long.112), Ufuq (github.com/Moniaar/Ufuq), Darsel (solve.mit.edu/solutions/88864).
+
+ 

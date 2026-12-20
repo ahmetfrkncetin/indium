@@ -1,0 +1,56 @@
+{
+  "satir": 210,
+  "yanlis_okunan": 11,
+  "ece": 0.0372,
+  "auroc": 0.9991,
+  "esik": 0.8,
+  "esik_alti_yanlis": "8/11",
+  "esik_alti_dogru": "0/199",
+  "tablo": [
+    {
+      "aralik": [
+        0.5,
+        0.8
+      ],
+      "n": 8,
+      "ortalama_guven": 0.6071,
+      "dogruluk": 0.0
+    },
+    {
+      "aralik": [
+        0.8,
+        0.95
+      ],
+      "n": 5,
+      "ortalama_guven": 0.8908,
+      "dogruluk": 0.4
+    },
+    {
+      "aralik": [
+        0.95,
+        0.99
+      ],
+      "n": 13,
+      "ortalama_guven": 0.9787,
+      "dogruluk": 1.0
+    },
+    {
+      "aralik": [
+        0.99,
+        0.999
+      ],
+      "n": 52,
+      "ortalama_guven": 0.9963,
+      "dogruluk": 1.0
+    },
+    {
+      "aralik": [
+        0.999,
+        1
+      ],
+      "n": 132,
+      "ortalama_guven": 0.9997,
+      "dogruluk": 1.0
+    }
+  ]
+}

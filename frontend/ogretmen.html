@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indium · Öğretmen</title>
+  <link rel="stylesheet" href="/style.css?v=7">
+  <link rel="stylesheet" href="/ogretmen.css?v=4">
+</head>
+<body class="ogretmen">
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="/">Indium</a>
+      <nav class="sayfalar" aria-label="Sayfalar">
+        <a href="/">Çöz</a>
+        <a href="/#alistirma">Alıştır</a>
+        <a href="/ogretmen" aria-current="page">Öğretmen</a>
+        <a href="/kanit">Nasıl çalışır</a>
+        <a href="/telefon">Telefonda</a>
+      </nav>
+    </div>
+    <div class="cetvel" aria-hidden="true"></div>
+  </header>
+
+  <main class="genis">
+    <section class="giris" aria-label="Sınıf seçimi">
+      <form id="sinif-form" class="sinif-sec">
+        <label class="alan"><span>Sınıf kodu</span><input id="kod" type="text" autocomplete="off" placeholder="9A"></label>
+        <button type="submit" class="birincil">Paneli aç</button>
+        <button type="button" id="ornek-sinif" class="sessiz">Örnek sınıf oluştur</button>
+      </form>
+      <p id="durum" class="durum" role="status" aria-live="polite"></p>
+    </section>
+
+    <div id="pano" hidden>
+      <p id="ozet" class="pano-ozet"></p>
+
+      <section class="oneri-kart" aria-label="Yarın neyi anlatayım">
+        <h2 class="bolum">Yarın şunu anlat</h2>
+        <ol id="oneri" class="oneri-liste"></ol>
+        <p id="oneri-not" class="not"></p>
+        <div class="eylemler">
+          <button type="button" id="ders-karti-ac" class="ikincil">Ders kartını hazırla</button>
+        </div>
+      </section>
+
+      <section aria-label="Gruplar">
+        <h2 class="bolum">Aynı eksiği taşıyanlar</h2>
+        <p class="aciklama-metni">Eksiği olma olasılığı %50'nin üstünde olan öğrenciler, kazanıma göre gruplandı. Gruplar ders içinde birlikte çalışabilir; kazanımı kavramış görünen öğrenciler yanlarına eşlenir.</p>
+        <ol id="gruplar" class="gruplar"></ol>
+      </section>
+
+      <section aria-label="Kazanım haritası">
+        <h2 class="bolum">Kimde hangi eksik olabilir</h2>
+        <p class="aciklama-metni">Her hücre, o öğrencinin o kazanımda eksiği olma olasılığı. Öğrencinin hatalı çözümleri olasılığı artırır, doğru çözdüğü sorular düşürür.</p>
+        <div class="harita-kap"><table id="harita" class="harita"></table></div>
+      </section>
+
+      <section aria-label="Yanılgı sıklığı">
+        <h2 class="bolum">Sınıfta görülen yanılgılar</h2>
+        <ol id="yanilgilar" class="yanilgi-liste"></ol>
+      </section>
+
+      <section aria-label="Toplu fotoğraf">
+        <h2 class="bolum">Toplu fotoğraf yükle</h2>
+        <p class="aciklama-metni">Her fotoğrafın dosya adı öğrencinin adı olsun (ör. <span class="kod">Ada.jpg</span>). Fotoğraflar sırayla bu bilgisayardaki modelle okunur; biri yaklaşık 15 saniye sürer.</p>
+        <label class="ikincil dosya">
+          <input id="toplu" type="file" accept="image/*" multiple>
+          Fotoğrafları seç
+        </label>
+        <ol id="kuyruk" class="kuyruk"></ol>
+      </section>
+
+      <section aria-label="Yeni yanılgı adayları">
+        <h2 class="bolum">Onay bekleyen yeni yanılgılar</h2>
+        <p class="aciklama-metni">Öğrenci çözümlerinde kütüphaneye uymayan hatalardan yerel modelin önerdiği ve sembolik hesapla dört sınavı geçen kurallar.</p>
+        <ol id="adaylar" class="kesif-liste"></ol>
+      </section>
+    </div>
+  </main>
+
+  <section id="kart" class="yazdirma-karti" aria-label="Yazdırılacak kart" hidden>
+    <div class="kart-arac">
+      <label id="kart-dil-etiket">Dil
+        <select id="kart-dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option></select>
+      </label>
+      <button type="button" id="kart-tahta" class="ikincil">Tahtada göster</button>
+      <button type="button" id="kart-yazdir" class="birincil">Yazdır</button>
+      <button type="button" id="kart-kapat" class="sessiz">Kapat</button>
+    </div>
+    <article id="kart-icerik" class="kart-icerik"></article>
+  </section>
+
+  <script src="/ogretmen.js?v=5"></script>
+</body>
+</html>

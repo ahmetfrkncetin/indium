@@ -1,0 +1,24 @@
+{
+ "siniflar": [
+  {
+   "ogrenci_basina_soru": 3,
+   "nokta": 1188,
+   "auc_panel": 0.802,
+   "auc_hata_sayimi": 0.758
+  },
+  {
+   "ogrenci_basina_soru": 6,
+   "nokta": 1544,
+   "auc_panel": 0.838,
+   "auc_hata_sayimi": 0.773
+  },
+  {
+   "ogrenci_basina_soru": 10,
+   "nokta": 1705,
+   "auc_panel": 0.86,
+   "auc_hata_sayimi": 0.782
+  }
+ ],
+ "acgozlu_optimum_orani_min": 0.986,
+ "acgozlu_optimum_orani_ort": 0.9993
+}

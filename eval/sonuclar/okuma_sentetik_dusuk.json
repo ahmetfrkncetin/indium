@@ -1,0 +1,340 @@
+{
+ "ozet": {
+  "bozulma": "dusuk",
+  "kagit": 10,
+  "okunan_kagit": 10,
+  "satir_dogrulugu": 1.0,
+  "kagit_tam_dogru": 10,
+  "uctan_uca_ilk_hata": 10,
+  "uctan_uca_kural": 10,
+  "guven_dogru_ort": 0.996,
+  "guven_yanlis_ort": null,
+  "sure_medyan_sn": 13.8
+ },
+ "kayitlar": [
+  {
+   "dosya": "k00.jpg",
+   "font": "Bradley Hand Bold",
+   "sure_sn": 16.3,
+   "okunan": [
+    "2(x+3) = 10",
+    "2x + 3 = 10",
+    "2x = 7",
+    "x = 3.5"
+   ],
+   "gercek": [
+    "2(x+3) = 10",
+    "2x + 3 = 10",
+    "2x = 7",
+    "x = 3.5"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9992,
+    0.9984,
+    0.9989
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR10",
+   "kural_bulunan": "MR10",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k01.jpg",
+   "font": "Noteworthy",
+   "sure_sn": 13.6,
+   "okunan": [
+    "2x + 5 = 11",
+    "2x = 11 + 5",
+    "2x = 16",
+    "x = 8"
+   ],
+   "gercek": [
+    "2x + 5 = 11",
+    "2x = 11 + 5",
+    "2x = 16",
+    "x = 8"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9989,
+    0.9998,
+    0.9997
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR14",
+   "kural_bulunan": "MR14",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k02.jpg",
+   "font": "MarkerFelt",
+   "sure_sn": 16.0,
+   "okunan": [
+    "(x+3)^2 - x^2",
+    "= x^2 + 9 - x^2",
+    "= 9"
+   ],
+   "gercek": [
+    "(x+3)^2 - x^2",
+    "= x^2 + 9 - x^2",
+    "= 9"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9974,
+    1.0
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR01",
+   "kural_bulunan": "MR01",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k03.jpg",
+   "font": "Chalkboard",
+   "sure_sn": 9.6,
+   "okunan": [
+    "-2x < 6",
+    "x < -3"
+   ],
+   "gercek": [
+    "-2x < 6",
+    "x < -3"
+   ],
+   "satir_dogru": [
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9959
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR17",
+   "kural_bulunan": "MR17",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k04.jpg",
+   "font": "Bradley Hand Bold",
+   "sure_sn": 9.6,
+   "okunan": [
+    "x^2 = 16",
+    "x = 4"
+   ],
+   "gercek": [
+    "x^2 = 16",
+    "x = 4"
+   ],
+   "satir_dogru": [
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9902
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR18",
+   "kural_bulunan": "MR18",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k05.jpg",
+   "font": "Noteworthy",
+   "sure_sn": 15.2,
+   "okunan": [
+    "3(x - 2) = 2x + 5",
+    "3x - 6 = 2x + 5",
+    "3x - 2x = 5 + 6",
+    "x = 11"
+   ],
+   "gercek": [
+    "3(x - 2) = 2x + 5",
+    "3x - 6 = 2x + 5",
+    "3x - 2x = 5 + 6",
+    "x = 11"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9994,
+    0.9999,
+    0.9992
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": null,
+   "ilk_hata_bulunan": null,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": null,
+   "kural_bulunan": null,
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k06.jpg",
+   "font": "MarkerFelt",
+   "sure_sn": 15.7,
+   "okunan": [
+    "5 - (x + 2) = 1",
+    "5 - x + 2 = 1",
+    "7 - x = 1",
+    "x = 6"
+   ],
+   "gercek": [
+    "5 - (x + 2) = 1",
+    "5 - x + 2 = 1",
+    "7 - x = 1",
+    "x = 6"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9994,
+    0.9999,
+    0.9998
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR09",
+   "kural_bulunan": "MR09",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k07.jpg",
+   "font": "Chalkboard",
+   "sure_sn": 14.1,
+   "okunan": [
+    "4x = 12",
+    "x = 12 - 4",
+    "x = 8"
+   ],
+   "gercek": [
+    "4x = 12",
+    "x = 12 - 4",
+    "x = 8"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.997,
+    0.9998
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR15",
+   "kural_bulunan": "MR15",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k08.jpg",
+   "font": "Bradley Hand Bold",
+   "sure_sn": 13.5,
+   "okunan": [
+    "2^3 . 2^2",
+    "= 2^6",
+    "= 64"
+   ],
+   "gercek": [
+    "2^3 * 2^2",
+    "= 2^6",
+    "= 64"
+   ],
+   "satir_dogru": [
+    true,
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9909,
+    0.9996
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR03",
+   "kural_bulunan": "MR03",
+   "kural_dogru": true
+  },
+  {
+   "dosya": "k09.jpg",
+   "font": "Noteworthy",
+   "sure_sn": 10.1,
+   "okunan": [
+    "(x+1)/x",
+    "= 1"
+   ],
+   "gercek": [
+    "(x+1)/x",
+    "= 1"
+   ],
+   "satir_dogru": [
+    true,
+    true
+   ],
+   "guvenler": [
+    null,
+    0.9611
+   ],
+   "mod_dogru": true,
+   "ilk_hata_beklenen": 1,
+   "ilk_hata_bulunan": 1,
+   "ilk_hata_dogru": true,
+   "kural_beklenen": "MR13",
+   "kural_bulunan": "MR13",
+   "kural_dogru": true
+  }
+ ]
+}

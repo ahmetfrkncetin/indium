@@ -1,0 +1,665 @@
+{
+ "ozet": {
+  "durum": 108,
+  "kagit": 18,
+  "ortalama_egiklik_once": 22.0,
+  "ortalama_kalan": 8.14,
+  "kotulesen": 0,
+  "buyuk_egiklik": 54,
+  "buyuk_duzelen": 42,
+  "esik_alti_dondurulen": 0,
+  "esik": 25.0,
+  "arama_siniri": 45.0,
+  "sure_sn": 18.0
+ },
+ "kayitlar": [
+  {
+   "dosya": "sentetik/k00.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k00.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k00.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k00.jpg",
+   "dondurulen": 30,
+   "bulunan": -31.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "sentetik/k00.jpg",
+   "dondurulen": -35,
+   "bulunan": 34.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "sentetik/k00.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.75,
+   "kalan": 0.75
+  },
+  {
+   "dosya": "sentetik/k01.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k01.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k01.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k01.jpg",
+   "dondurulen": 30,
+   "bulunan": 0.0,
+   "kalan": 30.0
+  },
+  {
+   "dosya": "sentetik/k01.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k01.jpg",
+   "dondurulen": 40,
+   "bulunan": -39.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "sentetik/k02.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k02.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k02.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k02.jpg",
+   "dondurulen": 30,
+   "bulunan": -31.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "sentetik/k02.jpg",
+   "dondurulen": -35,
+   "bulunan": 0.0,
+   "kalan": 35.0
+  },
+  {
+   "dosya": "sentetik/k02.jpg",
+   "dondurulen": 40,
+   "bulunan": 0.0,
+   "kalan": 40.0
+  },
+  {
+   "dosya": "sentetik/k03.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k03.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k03.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k03.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k03.jpg",
+   "dondurulen": -35,
+   "bulunan": 34.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "sentetik/k03.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k04.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k04.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k04.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k04.jpg",
+   "dondurulen": 30,
+   "bulunan": -29.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "sentetik/k04.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.25,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "sentetik/k04.jpg",
+   "dondurulen": 40,
+   "bulunan": -39.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "sentetik/k05.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k05.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k05.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k05.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k05.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k05.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k06.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k06.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k06.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k06.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.75,
+   "kalan": 0.75
+  },
+  {
+   "dosya": "sentetik/k06.jpg",
+   "dondurulen": -35,
+   "bulunan": 0.0,
+   "kalan": 35.0
+  },
+  {
+   "dosya": "sentetik/k06.jpg",
+   "dondurulen": 40,
+   "bulunan": 0.0,
+   "kalan": 40.0
+  },
+  {
+   "dosya": "sentetik/k07.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k07.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k07.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k07.jpg",
+   "dondurulen": 30,
+   "bulunan": -28.5,
+   "kalan": 1.5
+  },
+  {
+   "dosya": "sentetik/k07.jpg",
+   "dondurulen": -35,
+   "bulunan": 36.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "sentetik/k07.jpg",
+   "dondurulen": 40,
+   "bulunan": -39.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "sentetik/k08.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k08.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k08.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k08.jpg",
+   "dondurulen": 30,
+   "bulunan": 0.0,
+   "kalan": 30.0
+  },
+  {
+   "dosya": "sentetik/k08.jpg",
+   "dondurulen": -35,
+   "bulunan": 0.0,
+   "kalan": 35.0
+  },
+  {
+   "dosya": "sentetik/k08.jpg",
+   "dondurulen": 40,
+   "bulunan": 0.0,
+   "kalan": 40.0
+  },
+  {
+   "dosya": "sentetik/k09.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k09.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "sentetik/k09.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "sentetik/k09.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k09.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "sentetik/k09.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek/g01.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek/g01.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek/g01.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek/g01.jpg",
+   "dondurulen": 30,
+   "bulunan": -29.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek/g01.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.25,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek/g01.jpg",
+   "dondurulen": 40,
+   "bulunan": -39.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek2/f10.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f10.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f10.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f10.jpg",
+   "dondurulen": 30,
+   "bulunan": -34.25,
+   "kalan": 4.25
+  },
+  {
+   "dosya": "gercek2/f10.jpg",
+   "dondurulen": -35,
+   "bulunan": 31.5,
+   "kalan": 3.5
+  },
+  {
+   "dosya": "gercek2/f10.jpg",
+   "dondurulen": 40,
+   "bulunan": 0.0,
+   "kalan": 40.0
+  },
+  {
+   "dosya": "gercek2/f11.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f11.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f11.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f11.jpg",
+   "dondurulen": 30,
+   "bulunan": -31.25,
+   "kalan": 1.25
+  },
+  {
+   "dosya": "gercek2/f11.jpg",
+   "dondurulen": -35,
+   "bulunan": 33.75,
+   "kalan": 1.25
+  },
+  {
+   "dosya": "gercek2/f11.jpg",
+   "dondurulen": 40,
+   "bulunan": 0.0,
+   "kalan": 40.0
+  },
+  {
+   "dosya": "gercek2/f12.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f12.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f12.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f12.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.75,
+   "kalan": 0.75
+  },
+  {
+   "dosya": "gercek2/f12.jpg",
+   "dondurulen": -35,
+   "bulunan": 34.25,
+   "kalan": 0.75
+  },
+  {
+   "dosya": "gercek2/f12.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.5,
+   "kalan": 0.5
+  },
+  {
+   "dosya": "gercek2/f13.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f13.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f13.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f13.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.25,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek2/f13.jpg",
+   "dondurulen": -35,
+   "bulunan": 34.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "gercek2/f13.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.75,
+   "kalan": 0.75
+  },
+  {
+   "dosya": "gercek2/f7.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f7.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f7.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f7.jpg",
+   "dondurulen": 30,
+   "bulunan": -29.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek2/f7.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.25,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek2/f7.jpg",
+   "dondurulen": 40,
+   "bulunan": -39.75,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek2/f8.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f8.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f8.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f8.jpg",
+   "dondurulen": 30,
+   "bulunan": -30.25,
+   "kalan": 0.25
+  },
+  {
+   "dosya": "gercek2/f8.jpg",
+   "dondurulen": -35,
+   "bulunan": 35.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f8.jpg",
+   "dondurulen": 40,
+   "bulunan": -40.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f9.jpg",
+   "dondurulen": 0,
+   "bulunan": 0.0,
+   "kalan": 0.0
+  },
+  {
+   "dosya": "gercek2/f9.jpg",
+   "dondurulen": 7,
+   "bulunan": 0.0,
+   "kalan": 7.0
+  },
+  {
+   "dosya": "gercek2/f9.jpg",
+   "dondurulen": -20,
+   "bulunan": 0.0,
+   "kalan": 20.0
+  },
+  {
+   "dosya": "gercek2/f9.jpg",
+   "dondurulen": 30,
+   "bulunan": -29.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "gercek2/f9.jpg",
+   "dondurulen": -35,
+   "bulunan": 36.0,
+   "kalan": 1.0
+  },
+  {
+   "dosya": "gercek2/f9.jpg",
+   "dondurulen": 40,
+   "bulunan": -39.0,
+   "kalan": 1.0
+  }
+ ]
+}

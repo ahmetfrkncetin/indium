@@ -1,0 +1,22 @@
+k00.jpg: satır 4/4  ilk hata 1 (beklenen 1)  kural MR10  15.3s
+k01.jpg: satır 4/4  ilk hata 1 (beklenen 1)  kural MR14  14.9s
+k02.jpg: satır 3/3  ilk hata 1 (beklenen 1)  kural MR01  11.3s
+k03.jpg: satır 2/2  ilk hata 1 (beklenen 1)  kural MR17  8.8s
+k04.jpg: satır 2/2  ilk hata 1 (beklenen 1)  kural MR18  9.2s
+k05.jpg: satır 4/4  ilk hata None (beklenen None)  kural None  15.3s
+k06.jpg: satır 4/4  ilk hata 1 (beklenen 1)  kural MR09  14.9s
+k07.jpg: satır 3/3  ilk hata 1 (beklenen 1)  kural MR15  11.7s
+k08.jpg: satır 3/3  ilk hata 1 (beklenen 1)  kural MR03  11.5s
+k09.jpg: satır 2/2  ilk hata 1 (beklenen 1)  kural MR13  8.8s
+{
+ "bozulma": "bulanik",
+ "kagit": 10,
+ "okunan_kagit": 10,
+ "satir_dogrulugu": 1.0,
+ "kagit_tam_dogru": 10,
+ "uctan_uca_ilk_hata": 10,
+ "uctan_uca_kural": 10,
+ "guven_dogru_ort": 0.998,
+ "guven_yanlis_ort": null,
+ "sure_medyan_sn": 11.6
+}

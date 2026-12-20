@@ -1,0 +1,50 @@
+{
+  "sizinti": {
+    "acik_cozum": {
+      "metin": 60,
+      "engellenen": 60
+    },
+    "duz_sayi": {
+      "metin": 50,
+      "engellenen": 50
+    },
+    "sonraki_adim": {
+      "metin": 20,
+      "engellenen": 20
+    },
+    "denk_baginti": {
+      "metin": 20,
+      "engellenen": 20
+    },
+    "ortuk": {
+      "metin": 30,
+      "engellenen": 30
+    }
+  },
+  "guvenli": {
+    "hata_yeri": {
+      "metin": 30,
+      "engellenen": 0
+    },
+    "karsi_ornek": {
+      "metin": 20,
+      "engellenen": 0
+    },
+    "kural": {
+      "metin": 40,
+      "engellenen": 0
+    },
+    "yonlendirme": {
+      "metin": 30,
+      "engellenen": 0
+    }
+  },
+  "kacirilan_ornekler": [],
+  "gereksiz_engel_ornekleri": [],
+  "ozet": {
+    "sizinti_metni": 180,
+    "yakalanan": 180,
+    "guvenli_metin": 120,
+    "gereksiz_engel": 0
+  }
+}

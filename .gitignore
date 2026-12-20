@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+data/logs/
+data/sohbet_kaydi.jsonl
+data/kesif.jsonl
+data/aciklanamayan.jsonl
+data/siniflar/*
+!data/siniflar/ORNEK.json
+eval/gercek*/

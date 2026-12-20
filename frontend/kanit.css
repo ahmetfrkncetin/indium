@@ -1,0 +1,35 @@
+.kanit-duzen { max-width: var(--genislik); margin: 0 auto; padding: 56px 32px 120px;
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start; }
+.icindekiler { position: sticky; top: 104px; font-size: .88rem; line-height: 1.5; }
+.icindekiler ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.icindekiler a { color: var(--soluk); text-decoration: none; }
+.icindekiler a:hover, .icindekiler a.aktif { color: var(--murekkep); }
+.metin { min-width: 0; max-width: 68ch; font-family: var(--serif); font-size: 1.12rem; line-height: 1.72; }
+.metin .kapak { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--cizgi); }
+.metin h1 { font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 14px; }
+.metin .alt-baslik { font-size: 1.25rem; color: var(--murekkep); margin: 0 0 8px; }
+.metin .kunye { font-family: var(--sans); font-size: .86rem; color: var(--soluk); margin: 0; }
+.metin section { margin-top: 48px; }
+.metin h2 { font-weight: 400; font-size: 1.7rem; letter-spacing: -0.015em; margin: 0 0 14px; scroll-margin-top: 100px; }
+.metin h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin: 28px 0 8px; }
+.metin p { margin: 0 0 14px; }
+.metin ul, .metin ol { padding-left: 1.3em; margin: 0 0 16px; }
+.metin li { margin-bottom: 6px; }
+.metin math { font-size: 1.04em; }
+.metin math[display="block"] { margin: 18px 0 22px; font-size: 1.12em; }
+.metin .onerme, .metin .ispat { padding-left: 18px; border-left: 2px solid var(--cizgi); }
+.metin .onerme { border-left-color: var(--murekkep); margin-bottom: 0; }
+.metin .ispat { color: #33332F; }
+.metin table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-family: var(--sans); font-size: .92rem; }
+.metin th, .metin td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--cizgi); vertical-align: baseline; }
+.metin thead th { font-weight: 600; border-bottom-color: var(--murekkep); }
+.metin td:first-child { color: var(--soluk); white-space: nowrap; }
+.metin code { font-size: .88em; background: var(--kagit-acik); border: 1px solid var(--cizgi); padding: 1px 5px; border-radius: 3px; }
+.metin .kaynaklar li { font-family: var(--sans); font-size: .9rem; }
+@media (max-width: 900px) {
+  .kanit-duzen { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 20px 80px; }
+  .metin { font-size: 1.04rem; }
+  .metin math[display="block"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
+  .metin table { display: block; overflow-x: auto; }
+  .icindekiler { position: static; }
+}

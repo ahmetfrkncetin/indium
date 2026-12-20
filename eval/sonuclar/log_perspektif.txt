@@ -1,0 +1,22 @@
+k00.jpg: satır 2/4  ilk hata 1 (beklenen 1)  kural MR10  15.3s
+k01.jpg: satır 2/4  ilk hata 1 (beklenen 1)  kural MR14  15.4s
+k02.jpg: satır 2/3  ilk hata ayristirilamadi (beklenen 1)  kural None  13.5s
+k03.jpg: satır 2/2  ilk hata 1 (beklenen 1)  kural MR17  10.4s
+k04.jpg: satır 2/2  ilk hata 1 (beklenen 1)  kural MR18  10.1s
+k05.jpg: satır 4/4  ilk hata None (beklenen None)  kural None  16.7s
+k06.jpg: satır 4/4  ilk hata 1 (beklenen 1)  kural MR09  15.8s
+k07.jpg: satır 3/3  ilk hata 1 (beklenen 1)  kural MR15  12.7s
+k08.jpg: satır 3/3  ilk hata 1 (beklenen 1)  kural MR03  13.0s
+k09.jpg: satır 2/2  ilk hata 1 (beklenen 1)  kural MR13  10.5s
+{
+ "bozulma": "perspektif",
+ "kagit": 10,
+ "okunan_kagit": 10,
+ "satir_dogrulugu": 0.839,
+ "kagit_tam_dogru": 7,
+ "uctan_uca_ilk_hata": 9,
+ "uctan_uca_kural": 9,
+ "guven_dogru_ort": 0.995,
+ "guven_yanlis_ort": 0.76,
+ "sure_medyan_sn": 13.2
+}

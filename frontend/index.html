@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indium</title>
+  <link rel="stylesheet" href="/style.css?v=7">
+</head>
+<body>
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="/">Indium</a>
+      <nav class="sayfalar" aria-label="Sayfalar">
+        <a href="/" aria-current="page">Çöz</a>
+        <a href="#alistirma" id="alistirma-ac">Alıştır</a>
+        <a href="#plan" id="plan-ac">Planım</a>
+        <a href="/ogretmen">Öğretmen</a>
+        <a href="/kanit">Nasıl çalışır</a>
+        <a href="/telefon">Telefonda</a>
+      </nav>
+      <div class="ust-sag">
+        <span id="saglik" class="saglik" role="status"></span>
+        <div class="diller" role="radiogroup" aria-label="Açıklama dili">
+          <button type="button" role="radio" aria-checked="true" data-dil="tr">TR</button>
+          <button type="button" role="radio" aria-checked="false" data-dil="en">EN</button>
+          <button type="button" role="radio" aria-checked="false" data-dil="ar" lang="ar">عربي</button>
+        </div>
+      </div>
+    </div>
+    <div class="cetvel" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="acilis" id="acilis">
+      <div class="acilis-metin">
+        <h1>Hatanın başladığı satırı bulur. Cevabı söylemez.</h1>
+        <p>Çözümünü yaz ya da kâğıdının fotoğrafını çek. Indium her satırı bir öncekiyle sembolik hesapla karşılaştırır, ilk yanlış adımı gösterir ve neden yanlış olduğunu bir sayı koyarak kanıtlar.</p>
+        <p class="kucuk">İnternet gerekmez; fotoğrafın bu bilgisayardan çıkmaz.</p>
+      </div>
+      <figure class="numune" aria-label="Örnek: ikinci satırda eksi işareti yalnız ilk terime dağıtılmış">
+        <ol>
+          <li class="n-soru"><span class="no">soru</span><math><mn>5</mn><mo>−</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>1</mn></math></li>
+          <li class="n-yanlis"><span class="no">1</span><math><mn>5</mn><mo>−</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>1</mn></math><span class="x" aria-hidden="true"></span></li>
+          <li class="n-sonra"><span class="no">2</span><math><mn>7</mn><mo>−</mo><mi>x</mi><mo>=</mo><mn>1</mn></math></li>
+        </ol>
+        <figcaption><math><mi>x</mi><mo>=</mo><mn>0</mn></math> koy: sorudaki sol taraf 3, senin yazdığın 7. İkisi eşit olsaydı her sayı için aynı sonucu verirdi.</figcaption>
+      </figure>
+    </section>
+
+    <div class="masa">
+      <div class="sol">
+        <section class="giris" aria-label="Çözüm girişi">
+          <div class="mod" role="radiogroup" aria-label="Soru türü">
+            <button type="button" role="radio" aria-checked="true" data-mod="coz">Denklem / eşitsizlik çöz</button>
+            <button type="button" role="radio" aria-checked="false" data-mod="sadelestir">İfade sadeleştir</button>
+          </div>
+
+          <label class="alan">
+            <span>Soru</span>
+            <input id="soru" type="text" autocomplete="off" spellcheck="false" placeholder="2(x+3) = 10">
+          </label>
+
+          <label class="alan">
+            <span>Çözümün, her satır ayrı</span>
+            <textarea id="satirlar" rows="5" spellcheck="false" placeholder="2x + 6 = 10&#10;2x = 4&#10;x = 2"></textarea>
+          </label>
+
+          <div class="eylemler">
+            <button type="button" id="denetle" class="birincil">Kontrol et</button>
+            <label class="ikincil dosya" id="foto-etiket">
+              <input id="foto" type="file" accept="image/*" capture="environment">
+              Fotoğraftan oku
+            </label>
+            <button type="button" id="yol-goster" class="sessiz">Takıldım, yolu göster</button>
+            <button type="button" id="ornek" class="sessiz">Örnek doldur</button>
+            <button type="button" id="temizle" class="sessiz">Temizle</button>
+          </div>
+          <p id="durum" class="durum" role="status" aria-live="polite"></p>
+
+          <details id="sinif-bag" class="sinif-bag">
+            <summary>Sınıfına gönder</summary>
+            <div class="sinif-alanlar">
+              <label class="alan"><span>Sınıf kodu</span><input id="sinif-kod" type="text" autocomplete="off" placeholder="9A"></label>
+              <label class="alan"><span>Adın ya da takma adın</span><input id="sinif-ad" type="text" autocomplete="off"></label>
+            </div>
+            <p class="not">Doldurursan kontrol ettiğin her çözüm öğretmeninin paneline eklenir. Veriler bu bilgisayarda kalır.</p>
+          </details>
+        </section>
+
+        <figure id="kagit" class="kagit" hidden>
+          <div class="kagit-ic">
+            <img id="kagit-img" alt="Yüklenen çözüm fotoğrafı">
+            <canvas id="karalama" class="karalama" hidden></canvas>
+            <svg id="kutular" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="tarama" aria-hidden="true"></div>
+          </div>
+          <div id="karala-arac" class="karala-arac" hidden>
+            <p>Kâğıtta adın, okul numaran ya da yüzün varsa üstüne sürükleyerek karala. Karalanan yer modele hiç gitmez.</p>
+            <div class="eylemler">
+              <button type="button" id="karala-oku" class="birincil">Oku</button>
+              <button type="button" id="karala-geri" class="sessiz">Son karalamayı geri al</button>
+              <button type="button" id="karala-vazgec" class="sessiz">Vazgeç</button>
+            </div>
+          </div>
+          <figcaption id="kagit-not"></figcaption>
+        </figure>
+
+        <section id="sayfa" class="sayfa" aria-label="Denetlenen çözüm" hidden>
+          <ol id="liste" class="liste"></ol>
+          <div id="ozet" class="ozet"></div>
+        </section>
+      </div>
+
+      <aside class="sag" aria-label="Kenar notları">
+        <div id="bos-kenar" class="bos-kenar">
+          <h2 class="bolum">Kenar notları</h2>
+          <ol class="adimlar">
+            <li><strong>Yaz ya da çek.</strong> Soruyu ve çözümünü satır satır gir, ya da kâğıdının fotoğrafını yükle.</li>
+            <li><strong>Kontrol et.</strong> Her satır bir öncekiyle karşılaştırılır. Doğru adımlar işaretlenir, ilk yanlış adım kırmızıyla durur.</li>
+            <li><strong>İpuçlarını sırayla aç.</strong> Önce yalnız hatanın yeri görünür. Takılırsan bir sonrakini açarsın; cevabı hiçbir ipucu söylemez.</li>
+            <li><strong>Bir tane de sen çöz.</strong> Aynı hatayı yokladığımız kısa bir soru gelir. Yanılgı geçti mi, hemen görürsün.</li>
+          </ol>
+          <p class="not">Defterdeki herhangi bir satıra dokunursan o satırın neden doğru ya da yanlış sayıldığını görürsün.</p>
+        </div>
+
+        <section id="tani" class="tani" aria-label="Hata açıklaması" hidden>
+          <h2 class="bolum">Hata adım adım</h2>
+          <ol id="aciklama" class="aciklama"></ol>
+          <div id="ipucu-eylem" class="ipucu-eylem">
+            <button type="button" id="ipucu-daha" class="ikincil">Bir ipucu daha</button>
+            <button type="button" id="kendim" class="sessiz">Kendim düzelteceğim</button>
+          </div>
+
+          <section id="dogru-yol" class="dogru-yol" aria-label="Doğru çözüm">
+            <h2 class="bolum">Doğru yol</h2>
+            <p class="aciklama-metni">Önce kendin düzeltmeyi dene. Olmazsa doğru yolu satır satır aç; her satırı açmadan önce bir sonrakini kendin tahmin et.</p>
+            <div class="eylemler">
+              <button type="button" id="yol-devam" class="ikincil">Son doğru satırımdan devam et</button>
+              <button type="button" id="yol-bastan" class="sessiz">Baştan göster</button>
+            </div>
+            <div id="yol-kap"></div>
+          </section>
+
+          <section id="ikiz" class="ikiz" aria-label="Benzer soru" hidden>
+            <h2 class="bolum">Bir tane de sen çöz</h2>
+            <p class="aciklama-metni">Bu soru, az önceki hatayı yapan birini ele verecek biçimde seçildi. Şıklardan birini seç ya da cevabını yaz.</p>
+            <div id="ikiz-kart"></div>
+          </section>
+
+          <section id="uyarlanir" class="uyarlanir" aria-label="Kısa tanı">
+            <h2 class="bolum">Bu hata tesadüf mü?</h2>
+            <p class="aciklama-metni">Aynı hata dikkatsizlikten de gelmiş olabilir, yerleşmiş bir yanılgıdan da. Sana birkaç kısa soru soralım; her soru, olasılıkları en çok ayıracak biçimde seçilir.</p>
+            <button type="button" id="tani-basla" class="ikincil">Kısa tanıyı başlat</button>
+            <div id="tani-govde" class="tani-govde" hidden>
+              <div id="tani-soru" class="tani-soru"></div>
+              <form id="tani-form" class="tani-form">
+                <label class="alan"><span id="tani-ipucu">Cevabın</span><input id="tani-cevap" type="text" autocomplete="off" spellcheck="false"></label>
+                <button type="submit" class="birincil">Cevapla</button>
+              </form>
+              <ol id="tani-olasilik" class="olasiliklar" aria-live="polite"></ol>
+              <p id="tani-sonuc" class="tani-sonuc" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section id="kesif" class="kesif" aria-label="Yeni yanılgı arama" hidden>
+            <h2 class="bolum">Yeni bir yanılgı olabilir</h2>
+            <p class="aciklama-metni">Bu adım kütüphanedeki yanılgıların hiçbirine uymadı. Yerel model bu adımı açıklayabilecek kurallar önerir; her öneri sembolik hesapla dört sınavdan geçer. Geçenler öğretmen onayına gider.</p>
+            <button type="button" id="kesif-basla" class="ikincil">Kural ara</button>
+            <ol id="kesif-liste" class="kesif-liste"></ol>
+          </section>
+
+          <details id="kokler" class="kokler">
+            <summary>Bu hata hangi konudan geliyor olabilir?</summary>
+            <ul id="kok-liste"></ul>
+            <p class="not">Olasılıklar bu oturumdaki tüm hatalarından hesaplanır. Ön koşul bağlantıları henüz öğretmenlerce doğrulanmadı.</p>
+          </details>
+
+          <div class="plan-cagri">
+            <p class="aciklama-metni">Hatalarından hangi konuya, hangi sırayla ve nasıl çalışman gerektiğini çıkaralım.</p>
+            <button type="button" id="plan-cikar" class="ikincil">Bana çalışma planı çıkar</button>
+          </div>
+
+          <div class="sohbet">
+            <div id="mesajlar" class="mesajlar" aria-live="polite"></div>
+            <form id="sohbet-form" class="sohbet-form">
+              <input id="mesaj" type="text" autocomplete="off" placeholder="Takıldığın yeri sor">
+              <button type="submit" class="ikincil">Sor</button>
+            </form>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="alistirma" class="alistirma" aria-label="Alıştırma" hidden>
+      <div class="alistirma-bas">
+        <h2 class="bolum">Alıştırma</h2>
+        <p class="aciklama-metni">Her yanlış şık, belirli bir yanılgının hesaplanmış sonucudur. Hangisini seçtiğin, nerede takıldığını söyler.</p>
+      </div>
+      <div id="konu-sec" class="konu-sec" role="radiogroup" aria-label="Konu"></div>
+      <div id="ustalik" class="ustalik" hidden></div>
+      <div id="alistirma-kart"></div>
+      <div class="eylemler">
+        <button type="button" id="alistirma-yeni" class="ikincil">Başka soru</button>
+      </div>
+      <div class="yanlislarim">
+        <h3>Yanlışlarım</h3>
+        <ol id="yanlis-liste" class="yanlis-liste"></ol>
+        <div class="eylemler">
+          <button type="button" id="yanlis-yazdir" class="sessiz">Tekrar kâğıdı olarak yazdır</button>
+          <button type="button" id="yanlis-sil" class="sessiz">Listeyi temizle</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan" class="plan" aria-label="Çalışma planı" hidden>
+      <div class="alistirma-bas">
+        <h2 class="bolum">Çalışma planın</h2>
+        <p class="aciklama-metni">Plan, bu cihazda gördüğümüz hatalarından çıkar. Hangi konunun eksik olduğunu olasılıkla tahmin eder, ön koşulu önce koyar ve her konuyu aynı üç adımla çalıştırır.</p>
+      </div>
+      <div id="plan-govde"></div>
+      <div class="eylemler">
+        <button type="button" id="plan-yazdir" class="sessiz">Planı yazdır</button>
+        <button type="button" id="plan-sifirla" class="sessiz">Hata geçmişimi temizle</button>
+      </div>
+    </section>
+  </main>
+
+    <section class="ilke" aria-labelledby="ilke-baslik">
+      <div class="ilke-ic">
+        <h2 id="ilke-baslik">Her karar bir hesaba dayanır</h2>
+        <p class="ilke-giris">Yapay zekâ yalnızca kâğıdı okur. Bir adımın doğru mu yanlış mı olduğuna sembolik hesap karar verir.</p>
+        <ol class="ilke-liste">
+        <li><div class="kanit-formul"><math display="block"><mrow><mo>∀</mo><mi>x</mi><mo>:</mo><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>B</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></div><p>Bir adım ancak her sayı için aynı değeri veriyorsa doğrudur. Tek bir karşı örnek yanlışlığı kesinleştirir; senin satırına koyduğumuz sayı odur.</p></li>
+        <li><div class="kanit-formul"><math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>yanılma</mtext><mo stretchy="false">)</mo><mo>≤</mo><mo stretchy="true">(</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mo stretchy="false">|</mo><mi>S</mi><mo stretchy="false">|</mo></mrow></mfrac><msup><mo stretchy="false">)</mo><mrow><mn>6</mn></mrow></msup></mrow></math></div><p>Doğru dediğimiz bir adım için yanılma payı, tipik bir soruda 10<sup>−34</sup> mertebesindedir. Bu sayı ekranda satırın altında yazar.</p></li>
+        <li><div class="kanit-formul"><math display="block"><mrow><mtext>Ç</mtext><mo stretchy="false">(</mo><msub><mi>R</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mtext>Ç</mtext><mo stretchy="false">(</mo><msub><mi>R</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math></div><p>Denklemlerde son cevaba değil, çözüm kümesinin tamamına bakarız. x² = 9'dan x = 3'e geçmek bu yüzden yakalanır.</p></li>
+        <li><div class="kanit-formul"><math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mo>|</mo><mi>a</mi><mo stretchy="false">)</mo><mo>∝</mo><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>|</mo><mi>h</mi><mo stretchy="false">)</mo><mspace width="0.17em"/><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow></math></div><p>Bir hatanın tesadüf mü yanılgı mı olduğunu, en çok bilgi veren soruyu sorarak ayırırız: ortalama 2,6 soruda %93,7 doğru tanı.</p></li>
+        </ol>
+        <p class="ilke-son"><a href="/kanit">Bütün kanıtlar ve ölçümler, sıfırdan anlatımla</a></p>
+      </div>
+    </section>
+  <footer class="alt">
+    <p>Indium, BİLTAG 2026 için yapıldı. Bütün hesap bu bilgisayarda yapılır; hangi kararın nasıl verildiği <a href="/kanit">nasıl çalışır</a> sayfasında ispatlarıyla anlatılıyor.</p>
+  </footer>
+
+  <script src="/app.js?v=6"></script>
+</body>
+</html>

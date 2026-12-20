@@ -1,0 +1,130 @@
+{
+ "dosyalar": [
+  "okuma_sentetik_bulanik.json",
+  "okuma_sentetik_dusuk.json",
+  "okuma_sentetik_egik.json",
+  "okuma_sentetik_golge.json",
+  "okuma_sentetik_yok.json"
+ ],
+ "kagit": 50,
+ "alanlar": {
+  "font": {
+   "gruplar": {
+    "Bradley Hand Bold": {
+     "kagit": 15,
+     "satir": 45,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.921,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "Chalkboard": {
+     "kagit": 10,
+     "satir": 25,
+     "satir_dogrulugu": 0.96,
+     "satir_ga95": [
+      0.805,
+      0.993
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "MarkerFelt": {
+     "kagit": 10,
+     "satir": 35,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.901,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "Noteworthy": {
+     "kagit": 15,
+     "satir": 50,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.929,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    }
+   },
+   "fark": {
+    "en_iyi": "Bradley Hand Bold",
+    "en_kotu": "Chalkboard",
+    "delta": 0.04,
+    "delta_ga95": [
+     0.0,
+     0.12
+    ],
+    "yorum": "fark kanıtlanmadı (aralık 0'ı içeriyor)"
+   }
+  },
+  "bozulma": {
+   "gruplar": {
+    "bulanik": {
+     "kagit": 10,
+     "satir": 31,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.89,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "dusuk": {
+     "kagit": 10,
+     "satir": 31,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.89,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "egik": {
+     "kagit": 10,
+     "satir": 31,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.89,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "golge": {
+     "kagit": 10,
+     "satir": 31,
+     "satir_dogrulugu": 1.0,
+     "satir_ga95": [
+      0.89,
+      1.0
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    },
+    "yok": {
+     "kagit": 10,
+     "satir": 31,
+     "satir_dogrulugu": 0.968,
+     "satir_ga95": [
+      0.838,
+      0.994
+     ],
+     "ilk_hata_dogrulugu": 1.0
+    }
+   },
+   "fark": {
+    "en_iyi": "bulanik",
+    "en_kotu": "yok",
+    "delta": 0.032,
+    "delta_ga95": [
+     0.0,
+     0.1
+    ],
+    "yorum": "fark kanıtlanmadı (aralık 0'ı içeriyor)"
+   }
+  }
+ }
+}

@@ -1,0 +1,420 @@
+<header class="kapak">
+  <h1>Indium'u sıfırdan anlamak</h1>
+  <p class="alt-baslik">Kullandığımız her algoritma, formül ve kod parçası, en basit haliyle</p>
+  <p class="kunye">BİLTAG 2026, Eğitim Eşitliğinde Yapay Zekâ. Sürüm: 20 Aralık 2026.</p>
+</header>
+
+<section>
+<h2>Bu belge nasıl okunur</h2>
+<p>Indium, bir öğrencinin el yazısıyla çözdüğü matematik sorusunun fotoğrafına bakar ve ilk yanlış satırı bulur. Bu satırdaki hatanın adını koyar, hatanın hangi eksik konudan gelebileceğini tahmin eder, öğrenciye ne çalışması gerektiğini planlar ve isterse doğru yolu satır satır gösterir. Cevabı kendiliğinden söylemez; öğrenci önce kendisi dener.</p>
+<p>Bu belgede tek bir çözümü fotoğraftan plana kadar izliyoruz. Her durakta üç şey var: ne yapıyoruz, bunu hangi hesapla yapıyoruz ve kodda nerede duruyor. Lise matematiği yetiyor. Olasılık gereken yerlerde onu da baştan tanımlıyoruz. Kod yolları <code>backend/adim/</code> klasörüne göredir.</p>
+<p>Bütün sistemin tek bir kuralı var: <strong>yapay zekâ modeli yalnız okur ve konuşur; bir adımın doğru mu yanlış mı olduğuna sembolik hesap karar verir.</strong> Model yanılabilir ve ne zaman yanıldığını söyleyemez. Sembolik hesap ise her kararının gerekçesini gösterebilir: ya bir ispat, ya bir karşı örnek, ya da sayıyla verilmiş bir yanılma sınırı.</p>
+</section>
+
+<section>
+<h2>1. Bir çözümün yolculuğu</h2>
+<p>Öğrenci şu çözümü yazmış olsun:</p>
+$$3(x-2) = x+4 \quad\Rightarrow\quad 3x - 2 = x + 4 \quad\Rightarrow\quad 2x = 6 \quad\Rightarrow\quad x = 3.$$
+<p>İkinci satırda parantez açılırken 3 sayısı yalnız <em>x</em> ile çarpılmış, −2 ile çarpılmamış. Sonraki satırlar kendi içinde doğru, ama yanlış bir temelin üzerine kurulu. Indium bu çözümü sırayla şu duraklardan geçirir:</p>
+<table class="uzun">
+<thead><tr><th>Durak</th><th>Ne yapılıyor</th><th>Dosya</th><th>Model var mı</th></tr></thead>
+<tbody>
+<tr><td>Okuma</td><td>Fotoğraftaki satırlar metne çevrilir, her satırın okuma güveni hesaplanır</td><td>reader.py</td><td>Evet, yalnız okur</td></tr>
+<tr><td>Ayrıştırma</td><td>Metin, bilgisayarın hesap yapabileceği ifade ağaçlarına dönüşür</td><td>parse.py</td><td>Hayır</td></tr>
+<tr><td>Denetim</td><td>Her satır bir öncekiyle karşılaştırılır, ilk yanlış satır bulunur</td><td>verify.py</td><td>Hayır</td></tr>
+<tr><td>Teşhis</td><td>Hatayı hangi yanlış kuralın ürettiği aranır</td><td>malrules.py</td><td>Hayır</td></tr>
+<tr><td>Kök neden</td><td>Hatanın hangi eksik kazanımdan geldiği olasılıkla tahmin edilir</td><td>curriculum.py</td><td>Hayır</td></tr>
+<tr><td>Açıklama</td><td>Hatanın nedeni karşı örnekle anlatılır, ipuçları kademeli verilir</td><td>aciklama.py, guard.py</td><td>Hayır</td></tr>
+<tr><td>Doğru yol</td><td>Sorunun doğru çözümü satır satır kurulur ve denetlenir</td><td>cozum.py</td><td>Hayır</td></tr>
+<tr><td>Kısa tanı</td><td>Hatanın tesadüf olup olmadığı birkaç soruyla ayrılır</td><td>tani.py</td><td>Hayır</td></tr>
+<tr><td>Plan</td><td>Hangi konuya, hangi sırayla, nasıl çalışılacağı çıkarılır</td><td>plan.py</td><td>Hayır</td></tr>
+<tr><td>Alıştırma</td><td>Konular karışık sırayla, her yanlış şık bir yanılgıyı yoklayacak biçimde gelir</td><td>alistirma.py</td><td>Hayır</td></tr>
+<tr><td>Öğretmen</td><td>Sınıfın eksik haritası ve yarın anlatılacak konu seçilir</td><td>sinif.py</td><td>Hayır</td></tr>
+<tr><td>Sohbet, keşif</td><td>Öğrencinin sorusu cevaplanır; kütüphanede olmayan hata için kural önerilir</td><td>sohbet.py, kesif.py</td><td>Evet, çıktısı denetlenir</td></tr>
+</tbody>
+</table>
+<p>Modelin dokunduğu üç yerde de çıktısı ayrıca denetlenir. Okunan satırlar zaten denetimden geçer. Sohbet cevapları cevap sızıntısı koruyucusundan geçer. Keşifte modelin önerdiği kural, sembolik hesapla dört sınava girer. Model bilgisayara takılı yerel bir modeldir (Qwen, llama.cpp ile); internet gerekmez ve öğrencinin fotoğrafı makineden çıkmaz. Model kapalıyken okuma, sohbet ve keşif dışındaki her şey çalışmaya devam eder.</p>
+</section>
+
+<section>
+<h2>2. Matematiği bilgisayara anlatmak: ifade ağacı</h2>
+<p>Bilgisayar “3(x − 2)” yazısını doğrudan hesaplayamaz. Önce onu bir ağaca çeviririz. Ağacın her düğümü bir işlemdir, yaprakları sayılar ve harflerdir. 3(x − 2) ifadesinin ağacı şöyledir: en üstte bir çarpma düğümü var; onun iki çocuğu 3 sayısı ve bir toplama düğümü; toplama düğümünün çocukları <em>x</em> ve −2. Çıkarma, toplamanın özel bir durumu olarak tutulur: <em>x</em> − 2, aslında <em>x</em> + (−2).</p>
+<p>Bu ağaçları kurmak için SymPy adlı sembolik matematik kütüphanesini kullanıyoruz. Önemli bir ayrıntı var: SymPy normalde ifadeyi okur okumaz sadeleştirir. 2 + 3 yazarsanız ağaçta 5 durur, (x + 3)² yazarsanız da kendisi sadeleştirmeyi bilir. Biz bunu kapatıyoruz (<code>evaluate=False</code>). Çünkü öğrencinin <em>yazdığı biçim</em> bizim için önemli: hata ararken, öğrencinin elindeki ağaç üzerinde hangi düğüme hangi yanlış kuralı uyguladığını bulmamız gerekiyor.</p>
+<p>Ayrıştırıcı (<code>parse.py</code>) önce el yazısından gelen yazım farklarını düzeltir: × ve · işaretleri çarpmaya, ² ve ³ üs işaretine, √ karekök fonksiyonuna, “≤” ve “=&lt;” aynı işarete çevrilir. “2x” gibi yan yana yazılan çarpmalar “2·x” olarak okunur. Sorunun sonundaki “x = ?” ya da “x kaçtır” notu atılır. Sonra her satır üç türden birine ayrılır:</p>
+<ul>
+<li><strong>ifade</strong>: eşittir işareti yok, örneğin (x + 3)²;</li>
+<li><strong>devam</strong>: “= x² + 6x + 9” gibi eşittirle başlayan satır; bir önceki ifadenin yeni hali;</li>
+<li><strong>bağıntı</strong>: denklem ya da eşitsizlik, örneğin 3x − 2 = x + 4.</li>
+</ul>
+<p>“⇒” ile yazılmış satırlar iki ayrı adım sayılır. Gerçek bir öğrenci fotoğrafında “4x = 2y ⇒ y = 2x” gibi satırlar gördükten sonra bunu ekledik.</p>
+<p>Defterde aynı şey çok farklı yazılabiliyor. Ayrıştırıcı şu yazımları da tanır: ondalık virgül (1,5), bölme için iki nokta (6 : 3), yüzde (%20), “x = 2 veya x = −3”, “x = ±3”, “x₁ = 1, x₂ = 4”, küme yazımı (Ç = {2, 5}, Ç = ∅, Ç = ℝ − {2}), aralık (Ç = (−1, 4]), zincir eşitsizlik (−1 &lt; x ≤ 4), noktalı virgülle ayrılmış denklem sistemi, sorudan sonra virgülle yazılan koşul (“…, 0° ≤ x &lt; 360°”), derece işareti, log₂, ln ve sin² x. Sayıları ayıran virgül ile ondalık virgül, virgülden sonra boşluk olup olmamasına ve iki yanın sayı olup olmamasına bakılarak ayrılır. Bu türden çok parçalı satırlara <strong>bileşik</strong> satır diyoruz; “veya” ile bağlanan parçaların çözüm kümeleri birleştirilir, “ve” ile bağlananlarınki kesiştirilir.</p>
+</section>
+
+<section>
+<h2>3. Bir adım doğru mu?</h2>
+<p>İki satır arasında “doğru adım” ne demek? Sadeleştirmede iki ifade, değişkene hangi sayıyı koyarsak koyalım aynı değeri veriyorsa adım doğrudur. Denklem çözmede ise iki satırın çözüm kümesi aynı olmalıdır. İkisini ayrı ayrı ele alıyoruz.</p>
+
+<h3>3.1 İki ifade eşit mi?</h3>
+<p>Tanım şudur:</p>
+$$A \equiv B \quad \Leftrightarrow \quad \text{her } x \text{ için } A(x) = B(x).$$
+<p>“Her <em>x</em> için” sonsuz sayıda deneme demek; bunu doğrudan yapamayız. Üç aşamalı bir yol izliyoruz (<code>verify.compare_expr</code>):</p>
+<ol>
+<li><strong>Hızlı ret.</strong> <em>S</em> = [−10⁶, −2] ∪ [2, 10⁶] aralığından rastgele altı tam sayı seçip iki ifadeyi bu noktalarda kesin olarak (yuvarlamasız) hesaplarız. Tek bir noktada bile farklı çıkarsa adım yanlıştır. Negatif sayıları ilk sürümde örneklemiyorduk; bu yüzden √(x²) = x gibi yalnız negatiflerde bozulan bir adım doğru görünebiliyordu. Bunlara ek olarak 1/3, −5/7 gibi birkaç kesirli noktada da bakarız; bu noktalar yalnız ret için kullanılır, aşağıdaki sınıra katılmaz.</li>
+<li><strong>Sembolik ispat.</strong> Altı noktada da eşitlerse SymPy'den A − B farkını açıp sadeleştirmesini isteriz. Sonuç 0 çıkarsa eşitlik ispatlanmış olur.</li>
+<li><strong>Olasılıksal hüküm.</strong> SymPy bazen sıfır olan bir farkı sıfıra indiremez. O zaman altı noktadaki eşitliğe dayanır ve yanılma olasılığına bir üst sınır yazarız.</li>
+</ol>
+<p>Bu üst sınır Schwartz–Zippel önermesinden gelir. Önermenin fikri basit: sıfır olmayan, <em>d</em>. dereceden bir polinomun en fazla <em>d</em> kökü vardır. A − B sıfır değilse, onu sıfır yapan sayılar en fazla <em>d</em> tanedir. Bir milyon sayının içinden rastgele seçtiğimiz bir sayının tam bu köklerden birine denk gelme olasılığı en fazla <em>d</em>/10⁶ olur. Altı bağımsız seçimin hepsinin köke denk gelmesi için bu olasılıkları çarparız:</p>
+$$P(\text{yanılma}) \le \left(\frac{d}{|S|}\right)^{k}.$$
+<p>Burada |<em>S</em>| ≈ 2 · 10⁶ seçim aralığındaki tam sayı sayısı, <em>k</em> = 6 deneme sayısıdır. İkinci dereceden bir ifade için (<em>d</em> = 2) bu sınır 10⁻³⁶ civarındadır. Rasyonel ifadelerde A = <em>p</em>₁/<em>q</em>₁ ve B = <em>p</em>₂/<em>q</em>₂ ise A − B'nin sıfır olması <em>p</em>₁<em>q</em>₂ − <em>p</em>₂<em>q</em>₁ polinomunun sıfır olmasıyla aynıdır. Bu yüzden <em>d</em> olarak çapraz çarpımın derecesini, yani deg <em>p</em>₁ + deg <em>q</em>₂ ile deg <em>p</em>₂ + deg <em>q</em>₁ sayılarının büyüğünü kullanıyoruz.</p>
+<p>Adım yanlışsa öğrenciye bir de <strong>karşı örnek</strong> göstermek isteriz: iki ifadenin farklı çıktığı bir sayı. Rastgele seçtiğimiz 734 912 gibi bir sayı öğretici değildir. Bu yüzden −3 ile 3 arasındaki tam sayıları baştan tararız. 0, 1 ve −1'i sona bırakırız, çünkü bunlar birçok yanlış kuralı tesadüfen doğru gösterir. Örneğin 3(x − 2) ile 3x − 2, x = 2 noktasında 0 ve 4 çıkar. Ekranda bu iki sayı yan yana görünür.</p>
+
+<h3>3.2 İki denklem denk mi?</h3>
+<p>Denklemlerde satırlar aynı ifade değildir: 3x − 6 = x + 4 ile 2x = 10 farklı yazılır ama ikisini de yalnız <em>x</em> = 5 sağlar. Bu yüzden çözüm kümelerini karşılaştırırız:</p>
+$$R_1 \sim R_2 \quad \Leftrightarrow \quad \text{Ç}(R_1) = \text{Ç}(R_2).$$
+<p>Kümeler eşit değilse farkın yönü hatanın türünü söyler. Eski kümede olup yenisinde olmayan bir sayı varsa adımda kök kaybedilmiştir; <em>x</em>² = 9'dan <em>x</em> = 3'e geçmek −3'ü kaybettirir. Yeni kümede fazladan bir sayı varsa yabancı kök eklenmiştir. Her iki durumda da o sayıyı karşı örnek olarak gösteririz: “<em>x</em> = −3 eski satırı sağlıyor, yenisini sağlamıyor.”</p>
+<p>Çözüm kümesini SymPy'nin <code>solveset</code> fonksiyonuyla buluyoruz, ama paydasında bilinmeyen olan denklem ve eşitsizliklerde ona tek başına güvenmiyoruz. Bunlar için kendi işaret tablosu çözücümüz var: pay ve paydanın kökleri sayı doğrusunu aralıklara böler, her aralıktan bir noktada işaret bakılır, paydayı sıfır yapan noktalar çıkarılır. Bu yöntem birincil; <code>solveset</code> de ayrıca çalıştırılır ve iki sonuç farklıysa durum bir günlüğe yazılır. Bunu, 7.6'daki örnekte SymPy'nin yanlış cevap verdiğini görünce ekledik. <code>solveset</code> bir denklemi kapalı biçimde çözemezse (log₃ <em>x</em> + log₃(<em>x</em> − 8) = 2 gibi) <code>solve</code> ile aday kökler bulunur ve her aday ilk denklemde, tanım kümesi koşullarıyla (logaritmanın içi pozitif, çift kökün içi negatif değil, payda sıfır değil) tek tek denenir. Trigonometrik denklemlerin sonsuz çözümü olduğu için kümeler [−4π, 4π] aralığında karşılaştırılır ve hüküm “olasılıksal doğru” olarak işaretlenir.</p>
+
+<h3>3.3 Doğru ama koşullu adımlar</h3>
+<p>Bazı adımlar doğrudur ama bir koşulla. (x² − 4)/(x − 2) ifadesini <em>x</em> + 2'ye sadeleştirmek <em>x</em> = 2 dışındaki her sayı için doğrudur; <em>x</em> = 2'de ilk ifade tanımsızdır. Bunu yakalamak için eski ifadedeki bütün paydaları toplar, her birini sıfır yapan gerçek sayıları buluruz. Bu sayılarda yeni ifade tanımlıysa adımın yanına “bu eşitlik yalnız <em>x</em> ≠ 2 için geçerli” notunu düşeriz (<code>verify.tanim_kaybi</code>). Adım yine doğru sayılır; yalnız koşulun yazılması hatırlatılır.</p>
+<p>Denklemlerde de benzer bir durum var. √(x + 3) = x − 3 denkleminin iki tarafının karesini almak ya da iki tarafı paydayla çarpmak, çözüm kümesine yeni bir aday ekler; kümeler artık eşit değildir. Ama bu adımlar okulda öğretilen doğru adımlardır. Bu yüzden yeni eklenen her aday için nedenine bakarız: aday eski denklemde paydayı sıfır yapıyorsa ya da kare alma öncesinde iki taraf birbirinin tersi oluyorsa (L(p) = −R(p)), adım meşru bir genişlemedir. Adım doğru sayılır, yanına “bu adım yeni bir aday ekledi, sonunda ilk denklemde denemeyi unutma” notu düşülür ve aday bir listeye alınır. Sonraki karşılaştırmalarda bu adaylar sayılmaz. Öğrenci cevap satırında (x = …, Ç = {…}) bu adayı hâlâ tutuyorsa o satır yanlış sayılır ve karşı örnek olarak aday gösterilir: “x = 1'i ilk denklemde yerine koy: denklem sağlanmıyor.”</p>
+<p>Soru bir aralık koşuluyla gelmişse (“2 sin x − 1 = 0, 0° ≤ x &lt; 360°” ya da “x² − 5x + 6 = 0, x &gt; 2”) bütün adımlar o aralığın içinde karşılaştırılır. Cevap satırında aralık dışında kalan bir değer varsa hata verilir ve o değer gösterilir.</p>
+
+<h3>3.4 İlk hata</h3>
+<p>Satırları yukarıdan aşağı sırayla karşılaştırırız. Denk olmayan ilk satır “ilk hata”dır. Ondan sonraki satırlar ekranda soluk gösterilir, çünkü yanlış bir satırdan doğru işlemlerle devam etmek de yanlış bir sonuca götürür.</p>
+<p>Yine de sonraki satırlar kendi aralarında denetlenir: her biri bir öncekiyle karşılaştırılır ve tutarsız olanlar ikincil hata olarak kaydedilir. 3(x − 2) = x + 4 → 3x − 2 = x + 4 → 2x = 2 + 4 + 2 çözümünde ilk hata ikinci satırda, ama üçüncü satır da ikinciden çıkmıyor. Öğrenci önce ilk hatayla uğraşsın diye bunlar varsayılan olarak gizlidir; “devamını da kontrol et” düğmesi ya da öğretmen görünümü onları kesik kırmızı çizgiyle gösterir. Öğretmen panelinde ikincil hatalar da sayılır.</p>
+
+<h3>3.5 Denklem sistemleri</h3>
+<p>“2x + y = 7; x − y = 2” gibi bir sistemden sonra gelen satırlar tek başına bir sistemle denk değildir: “3x = 9” satırı sistemin yalnız bir sonucudur. Bu yüzden sistemlerde denklik yerine gerektirme sorarız: sistemin çözümü bu satırı sağlıyor mu? Önce sistemin çözümü bulunur. Sonra her satır bu çözümde denenir. Sağlamayan ilk satır hatadır ve öğrenciye cevap verilmeden yalnız şu söylenir: “Bu satır sorudaki denklemlerden çıkmıyor; hangi iki denklemi topladığını ya da çıkardığını kontrol et.” Çözümü olmayan ya da sonsuz çözümlü sistemler de ayrıca tanınır.</p>
+</section>
+
+<section>
+<h2>4. Hatanın adı: yanılgı kuralları</h2>
+<p>“Bu satır yanlış” demek yetmez. Öğrenci aynı hatayı neden yaptığını bilmezse bir sonraki soruda tekrarlar. Matematik eğitimi araştırmalarında öğrencilerin hatalarının çoğunun rastgele olmadığı, tutarlı biçimde uygulanan yanlış kurallardan geldiği uzun zamandır biliniyor (Brown ve Burton, 1978; Sleeman, 1984; Payne ve Squibb, 1990). Bunlara yanılgı kuralı diyoruz.</p>
+<p>Kütüphanemizde 37 yanılgı kuralı var. Her biri bir Python fonksiyonudur. Fonksiyon ağaçtaki bir düğümü alır ve “bu yanılgıya sahip bir öğrenci bu düğümü nasıl yazardı” sorusunun cevaplarını döndürür. Örneğin MR10, <em>k</em>(<em>a</em> + <em>b</em>) biçimindeki bir düğümden <em>ka</em> + <em>b</em> ve <em>a</em> + <em>kb</em> üretir.</p>
+<table class="sik">
+<thead><tr><th>No</th><th>Yanılgı</th><th>No</th><th>Yanılgı</th></tr></thead>
+<tbody>
+<tr><td>MR01</td><td>Kuvveti toplamaya dağıtma: (a+b)² = a² + b²</td><td>MR13</td><td>Toplamda terim sadeleştirme: (a+b)/a = b</td></tr>
+<tr><td>MR02</td><td>Kökü toplamaya dağıtma</td><td>MR14</td><td>Terimi karşıya işaret değiştirmeden atma</td></tr>
+<tr><td>MR03</td><td>Aynı tabanda üsleri çarpma: aᵐaⁿ = aᵐⁿ</td><td>MR15</td><td>Katsayıyı bölmek yerine çıkarma</td></tr>
+<tr><td>MR04</td><td>Kuvvetin kuvvetinde üsleri toplama</td><td>MR16</td><td>Katsayıyı ters bölme: ax = b ⇒ x = a/b</td></tr>
+<tr><td>MR05</td><td>Çarpımın kuvvetini tek çarpana uygulama</td><td>MR17</td><td>Negatife bölünce yönü çevirmeme</td></tr>
+<tr><td>MR06</td><td>Negatif üssü negatif sayı sanma</td><td>MR18</td><td>Karekökte negatif kökü unutma</td></tr>
+<tr><td>MR07</td><td>Üssü çarpma sanma: aⁿ = a·n</td><td>MR19</td><td>Değişkene bölerek kök kaybetme</td></tr>
+<tr><td>MR08</td><td>Sıfırıncı kuvveti sıfır sanma</td><td>MR20</td><td>Mutlak değerde negatif durumu unutma</td></tr>
+<tr><td>MR09</td><td>Eksiyi parantezin yalnız ilk terimine dağıtma</td><td>MR21</td><td>Sınırın dahil olup olmadığını karıştırma</td></tr>
+<tr><td>MR10</td><td>Çarpımı parantezin yalnız bir terimine dağıtma</td><td>MR22</td><td>Paydayı yok ederken her terimi çarpmama</td></tr>
+<tr><td>MR11</td><td>Paydayı terimlere dağıtma</td><td>MR23</td><td>Kareli eşitsizlikte negatif tarafı unutma</td></tr>
+<tr><td>MR12</td><td>Kesirleri pay ve payda toplayarak toplama</td><td>MR24</td><td>Tam sayıyla çarparken paydayı da çarpma</td></tr>
+<tr><td>MR25</td><td>Kesir bölmesinde ilk kesri ters çevirme</td><td>MR26</td><td>Yüzdeyi 100'e bölmeyi unutma</td></tr>
+<tr><td>MR27</td><td>Ondalık çarpımda virgülü yanlış koyma</td><td>MR28</td><td>a − (−b) = a − b</td></tr>
+<tr><td>MR29</td><td>İşlem önceliğini atlama: 2 + 3·4 = 5·4</td><td>MR30</td><td>Benzer olmayan terimleri toplama</td></tr>
+<tr><td>MR31</td><td>Eksiyi kuvvetin içine alma: −a² = (−a)²</td><td>MR32</td><td>Orantıda çapraz çarpımı yanlış kurma</td></tr>
+<tr><td>MR33</td><td>√(a²) = a, mutlak değersiz</td><td>MR34</td><td>Logaritmayı toplamaya dağıtma</td></tr>
+<tr><td>MR35</td><td>log(ab) = log a · log b</td><td>MR36</td><td>Sinüs ya da kosinüsü toplamaya dağıtma</td></tr>
+<tr><td>MR37</td><td>Trigonometrik denklemde ikinci çözümü unutma</td><td></td><td></td></tr>
+</tbody>
+</table>
+<p>Teşhis algoritması (<code>malrules.diagnose</code>) şöyle çalışır. Hatalı adımın önceki satırını alırız. Her kuralı bu satırın ağacındaki her düğüme, her seferinde tek bir düğüme uygulayarak aday satırlar üretiriz (<code>rewrites</code>). Bir aday öğrencinin yazdığı satıra denkse, yani 3. bölümdeki denetimden “eşit” diye geçerse, o kural bu hatayı açıklıyor demektir.</p>
+<pre><code>for kural in KUTUPHANE:
+    for aday in rewrites(onceki_satir, kural.uygula):
+        if compare_expr(aday, ogrencinin_satiri).dogru:
+            bulunan.append(kural)
+            break</code></pre>
+<p>Örneğimizde 3(x − 2) = x + 4 satırına MR10 uygulanınca 3x − 2 = x + 4 adayı çıkar ve bu, öğrencinin satırının ta kendisidir. Teşhis: “çarpımı parantezin yalnız bir terimine dağıtma”. Denkliğe baktığımız için öğrencinin terimleri farklı sırada yazması teşhisi bozmaz. Birden fazla kural aynı hatayı açıklıyorsa literatürde daha sık görülen önce gelir; hangisinin doğru olduğunu 6. bölümdeki kısa tanı ayırır.</p>
+<p>MR24–MR31 ortaokulun kesir, ondalık, yüzde, tam sayı ve işlem önceliği yanılgılarıdır. Lise hatalarının önemli bir kısmı bunlardan gelir; kök neden modeli (5. bölüm) bu kuralları 6. ve 7. sınıf kazanımlarına bağlar.</p>
+<p><strong>İki yanılgı aynı satırda.</strong> Öğrenci bazen tek satırda iki hata yapar: 2 − (x + 3) + 5⁰ ifadesinden 2 − x + 3 + 0 yazan öğrenci hem eksiyi yalnız ilk terime dağıtmış (MR09) hem de 5⁰'ı sıfır saymıştır (MR08). Tek kural bunu açıklayamaz. Hiçbir tek kural tutmazsa iki kuralı art arda, ağacın farklı düğümlerine uygularız (derinlik 2). Aday sayısı kural sayısının karesiyle büyüdüğü için aynı aday iki kez denenmez ve arama bir aday bütçesi ile bir süre sınırıyla durdurulur; sınıra takılırsa “bilinen bir yanılgı bulunamadı” denir, yanlış bir teşhis uydurulmaz. Birden fazla çift tutarsa literatürdeki sıklıkları çarpımı en büyük olan önce gelir. Böyle bir teşhiste açıklama iki kuralı da adıyla ve doğru biçimiyle gösterir.</p>
+<p>Hiçbir kural açıklamıyorsa öğrenciye “bu adımda bildiğimiz bir yanılgı bulamadık” deriz ve adımı kayda alırız. Bu kayıtlar, ileride kütüphaneye eklenecek yeni kuralların hammaddesidir (10. bölüm).</p>
+
+<h3>4.1 Açıklama: altı adım</h3>
+<p>Teşhis bulununca öğrenciye gösterilen açıklama hep aynı altı adımla kurulur (<code>aciklama.py</code>). Her adımdaki iddia hesaplanmış bir olguya dayanır; hiçbir cümle bir dil modeline yazdırılmaz.</p>
+<ol>
+<li><strong>Nereye kadar doğru.</strong> “İlk iki satır doğru, hata üçüncü satıra geçişte.”</li>
+<li><strong>Ne değişti.</strong> Öğrencinin satırı ile önceki satır arasındaki ağaç farkı bulunur ve yalnız değişen parça gösterilir: 3(x − 2) parçası 3x − 2 olmuş.</li>
+<li><strong>Neden yanlış.</strong> Değişen parçanın kendisi üzerinde karşı örnek aranır: x = 2 için 3(x − 2) = 0, 3x − 2 = 4.</li>
+<li><strong>Kullanılan kural.</strong> Yanılgının adı ve kalıbı: “çarpımı parantezin yalnız bir terimine dağıtma”.</li>
+<li><strong>Doğrusu.</strong> Kuralın doğru biçimi aynı parçaya uygulanır: 3x − 6. Bu satır gösterilmeden önce doğrulayıcıdan geçer; denkliği ispatlanamazsa gösterilmez.</li>
+<li><strong>Sıra sende.</strong> Öğrenciden satırı kendisinin yeniden yazması istenir.</li>
+</ol>
+<p>Adımlar bir anda açılmaz. Önce yalnız hatanın yeri görünür; öğrenci “bir ipucu daha” dedikçe sırayla karşı örnek, kuralın adı ve doğru biçim açılır. Bu kademeli ipucu düzeni, öğrencinin işi kendisinin yapmasına alan bırakır. Açıklamalar Türkçe, İngilizce ve Arapça yazılabilir; matematik her dilde soldan sağa kalır.</p>
+</section>
+
+<section>
+<h2>5. Hata hangi eksik konudan geliyor?</h2>
+<p>MR10 hatası, öğretim programında “gerçek sayıların işlem özellikleri” (MAT.9.1.4) kazanımına bağlı. Ama bu hatayı yapan bir dokuzuncu sınıf öğrencisinin asıl eksiği yedinci sınıftaki “cebirsel ifadelerde işlemler” (MAT.7.2.1) olabilir. Hangisi olduğunu bir olasılık modeliyle tahmin ediyoruz (<code>curriculum.root_causes</code>).</p>
+<p>Her kazanım <em>c</em> için “eksik” ya da “tamam” olmak üzere iki durum var. Başlangıçta her kazanımın eksik olma olasılığını 0,25 sayıyoruz. Her yanılgı kuralının bir ya da birkaç “ebeveyn” kazanımı var: kendi kazanımı ve ön koşulları. Bir hatanın ortaya çıkma olasılığını gürültülü-VEYA modeliyle yazıyoruz (Pearl, 1988):</p>
+$$P(e \mid \text{eksikler}) = 1 - (1 - s) \prod_{c \in \text{Pa}(e),\; c \text{ eksik}} (1 - q_{c,e}).$$
+<p>Formülü sözle okursak: her eksik ebeveyn, hatayı kendi başına <em>q</em> olasılıkla tetikleyebilir. Hiçbir eksik olmasa bile öğrenci dikkatsizlikle <em>s</em> = 0,05 olasılıkla bu hatayı yapabilir (“sızıntı”). Hatanın hiç çıkmaması için bütün bu nedenlerin hepsinin “tetiklememesi” gerekir. Çarpım bunu hesaplar, 1'den çıkarınca da “en az biri tetikledi” olasılığı kalır. Kendi kazanımı için <em>q</em> = 0,6, ön koşul için <em>q</em> = 0,35 kullanıyoruz.</p>
+<p>Gözlenen hatalardan geriye, yani “hangi kazanımlar eksik” sorusuna Bayes kuralıyla gideriz:</p>
+$$P(\text{durum} \mid \text{gözlem}) = \frac{P(\text{gözlem} \mid \text{durum}) \, P(\text{durum})}{\sum_{\text{durum}'} P(\text{gözlem} \mid \text{durum}') \, P(\text{durum}')}.$$
+<p>Kazanım sayısı küçük olduğu için bütün durumları tek tek sayarız: <em>n</em> kazanım için 2ⁿ durum. Her durumun öncül olasılığını ve gözlenen hataları üretme olasılığını çarpar, sonra normalleştiririz. Örneğimizde tek bir MR10 hatası görülünce sonuç şudur:</p>
+<table>
+<thead><tr><th>Gözlem</th><th>MAT.9.1.4 eksik</th><th>MAT.7.2.1 eksik</th></tr></thead>
+<tbody>
+<tr><td>Hiç gözlem yok</td><td>0,25</td><td>0,25</td></tr>
+<tr><td>Bir MR10 hatası</td><td>0,62</td><td>0,45</td></tr>
+<tr><td>İki MR10 hatası</td><td>0,79</td><td>0,46</td></tr>
+<tr><td>Bir MR10 hatası, bir de MR09'u yapabileceği bir soruyu doğru çözmüş</td><td>0,44</td><td>0,44</td></tr>
+</tbody>
+</table>
+<p>Son satır önemli: doğru çözülmüş bir soru da kanıttır. Öğrenci MR09 yanılgısını yapabileceği bir soruyu doğru çözdüyse, o yanılgının ebeveynlerinin eksik olma olasılığı düşer. Öğretmen paneli bu yüzden yalnız hataları değil doğru çözümleri de sayar.</p>
+<p>Bir uyarı: hangi kazanımın hangisinin ön koşulu olduğu programda açıkça yazmıyor. Kenarları biz çıkardık ve hepsi “öğretmen doğrulaması bekliyor” olarak işaretli.</p>
+</section>
+
+<section>
+<h2>6. Bu hata tesadüf mü? Kısa tanı</h2>
+<p>Tek bir hata iki şekilde açıklanabilir: öğrencide yerleşmiş bir yanılgı vardır ya da o an dikkatsiz davranmıştır. Bunu ayırmak için öğrenciye birkaç kısa soru sorarız. Soruları rastgele değil, şüpheyi en çok azaltacak biçimde seçeriz (<code>tani.py</code>).</p>
+<p><strong>Hipotezler.</strong> “Yanılgı yok”, “dikkatsiz” ve 37 yanılgının her biri ayrı bir hipotezdir. Satırda iki yanılgı birlikte görüldüyse “ikisi birlikte” de bir hipotez olur; bu hipotezin her soruya vereceği cevap, iki kuralın sorunun çözüm yoluna art arda uygulanmasıyla hesaplanır. Başlangıç olasılıkları literatürdeki sıklıklardan gelir. Görülen hata, o yanılgının hipotezini güçlendirir.</p>
+<p><strong>Her hipotezin cevabı hesapla bulunur.</strong> Bir soruyu MR10 yanılgısı olan bir öğrencinin nasıl çözeceğini elle yazmıyoruz. Yanılgı kuralını sorunun çözüm yolundaki ilk uygun yere uyguluyor, geri kalan işlemleri doğru yapıyoruz. Böylece 50 şablondan üretilen 358 soruluk bankadaki her soru için her hipotezin vereceği cevap otomatik çıkar.</p>
+<p><strong>Gözlem modeli.</strong> Öğrenci yanılgısını her seferinde uygulamayabilir. Bunu ε = 0,1 dikkatsizlik payıyla modelliyoruz:</p>
+$$P(a \mid h) = (1 - \varepsilon)\, m_h(a) + \frac{\varepsilon}{K}.$$
+<p>Burada <em>m</em><sub>h</sub>(<em>a</em>), <em>h</em> hipotezinin <em>a</em> cevabını verme payıdır, <em>K</em> ise olası cevap sınıfı sayısıdır. Her cevaptan sonra olasılıklar Bayes kuralıyla güncellenir.</p>
+<p><strong>Hangi soru?</strong> Belirsizliği entropiyle ölçeriz:</p>
+$$H(p) = -\sum_h p_h \log_2 p_h.$$
+<p>Bütün olasılık tek bir hipotezdeyse entropi sıfırdır, yani şüphe yoktur. İki hipotez yarı yarıya ise entropi 1 bittir. Bir sorunun değeri, cevabı geldikten sonra entropide beklenen azalmadır:</p>
+$$\text{IG}(q) = H(p) - \sum_a P(a \mid q)\, H(p \mid a, q).$$
+<p>Bu bilgi kazancı en büyük olan soru sorulur (Lindley, 1956). Sezgisel olarak en iyi soru, rakip hipotezlerin farklı cevap vereceği sorudur. MR10 ile dikkatsizlik yarışıyorsa, MR10 yanılgısında başka, dikkatsizlikte başka cevap çıkan bir soru seçilir. En olası hipotez 0,9'u geçince ya da altı soru sorulunca durulur.</p>
+<p>Ölçtüğümüz sonuç (39 hipotez, 358 soru): hata görüldükten sonra başlayan tanı, sanal öğrencilerde ortalama 2,6 soruda %93,7 doğrulukla yanılgıyı buldu. Rastgele soru seçmek 8,2 soruda %85,5'te kaldı. 23 kuralla bu sayı 2,3 soruda %95,8'di; kural arttıkça birbirine benzeyen hipotez de artıyor. Aynı satırda iki yanılgı görüldüğünde "ikisi birlikte" hipoteziyle tanı 2,3 soruda %98,8 doğru; bu hipotez olmadan yalnız birini bulma oranı %59,8. Hiç hata görmeden sıfırdan taramada doğruluk %64,2'ye düşüyor ve öncül olasılığı düşük on yanılgı (MR02, MR12, MR23, MR25–MR27, MR34–MR37) hiç bulunamıyor: onları yoklayan soru sorulmadan başka bir hipotez eşiği geçiyor. Bu yüzden tanıyı yalnız bir hata görüldükten sonra başlatıyoruz. Bu sanal öğrenciler bizim modelimizden üretildiği için sayı, modelin kendi iç tutarlılığını gösterir. Gerçek öğrencilerde ayrıca ölçülmesi gerekiyor.</p>
+</section>
+
+<section>
+<h2>7. Doğru yol: çözümü satır satır kurmak</h2>
+<p>Öğrenci hatasını görüp düzeltemezse ya da soruya hiç başlayamamışsa, doğru yolu satır satır gösteriyoruz (<code>cozum.py</code>). Yol tek seferde ekrana dökülmez: önce ilk satır görünür, öğrenci “sonraki adım”a bastıkça yeni satır açılır. Ekranda her satırın açılmadan önce tahmin edilmesi önerilir. Çözümlü örnek okumak yeni bir konuda soru çözmekten daha az yük getirir (Sweller ve Cooper, 1985). Her adımı kendine açıklayan öğrenciler ise aynı örnekten çok daha fazlasını öğrenir (Chi ve ark., 1989; Renkl, 2014).</p>
+<p>Öğrenci bir hata yapmışsa yolu baştan değil, onun <strong>son doğru satırından</strong> başlatabiliriz. Öğrenci kendi yazdığı satırdan devam eden doğru yolu görür. Hatasının denk geldiği adım ayrıca işaretlenir: her adım, o adımda sık yapılan yanılgıların numaralarını taşır. Öğrencinin teşhis edilen yanılgısı bu listede varsa yanına “senin hatan bu adıma denk geliyor” yazılır.</p>
+
+<h3>7.1 Soruyu tanımak</h3>
+<p>Yol kurmanın ilk işi sorunun türünü bulmaktır. Bir öğretmenin yaptığı gibi her türün sabit bir tarifi var. Türü, sol taraftan sağ tarafı çıkardığımız <em>f</em> = sol − sağ ifadesine bakarak sırayla seçeriz:</p>
+<ol>
+<li>Noktalı virgülle ayrılmış iki denklem varsa sistem tarifi; “f(x) = … ise f(4)” biçimindeyse fonksiyon değeri tarifi.</li>
+<li>İçinde sin, cos, tan varsa trigonometri tarifi; log ya da ln varsa logaritma tarifi.</li>
+<li>İçinde mutlak değer varsa mutlak değer tarifi.</li>
+<li>Bilinmeyen bir karekökün içindeyse köklü denklem tarifi.</li>
+<li>Bilinmeyen bir üsteyse üstel denklem tarifi.</li>
+<li>Bilinmeyen bir paydadaysa rasyonel denklem tarifi.</li>
+<li>Hiçbiri değilse <em>f</em> bir polinomdur; derecesine göre birinci derece, ikinci derece ya da çarpanlara ayırma tarifi.</li>
+</ol>
+<p>Eşittir işareti olmayan sorular ifade sadeleştirmedir; onların ayrı tarifi var.</p>
+
+<h3>7.2 Birinci derece: dört hareket</h3>
+<p>Örneğimizin doğru yolu şudur:</p>
+$$3(x-2) = x+4 \;\Rightarrow\; 3x - 6 = x + 4 \;\Rightarrow\; 3x - x = 4 + 6 \;\Rightarrow\; 2x = 10 \;\Rightarrow\; x = \frac{10}{2} \;\Rightarrow\; x = 5.$$
+<p>Tarif dört hareketten oluşur ve gereksiz olanlar atlanır:</p>
+<ol>
+<li><strong>Parantezleri aç.</strong> Ağaçta bir toplamın bir sayıyla çarpıldığı ya da karesinin alındığı düğüm varsa açılır. Gerekçe cümlesi düğümün türüne göre seçilir: önünde eksi varsa “eksi her terimin işaretini değiştirir” (MR09), bir sayı varsa “çarpan her terimle çarpılır” (MR10), kare varsa (a + b)² formülü (MR01).</li>
+<li><strong>Paydalardan kurtul.</strong> Katsayılarda kesir varsa bütün paydaların en küçük ortak katı bulunur ve iki tarafın tamamı bununla çarpılır. Kesirsiz terimlerin de çarpıldığı vurgulanır (MR22).</li>
+<li><strong>Terimleri topla.</strong> Polinomun katsayıları okunur: sol taraf <em>a</em>₁<em>x</em> + <em>b</em>₁, sağ taraf <em>a</em>₂<em>x</em> + <em>b</em>₂. Önce taşınmış ama henüz hesaplanmamış hali (3x − x = 4 + 6), sonra hesaplanmış hali (2x = 10) gösterilir. Taşınan terimin işareti değişir (MR14).</li>
+<li><strong>Katsayıya böl.</strong> <em>k</em> = <em>a</em>₁ − <em>a</em>₂ ve <em>c</em> = <em>b</em>₂ − <em>b</em>₁ ise sonuç <em>x</em> = <em>c</em>/<em>k</em>'dir. Bölmenin önce yazılı hali, sonra sonucu gösterilir (MR15, MR16). Eşitsizlikte <em>k</em> negatifse yön döner (MR17). Son satırda sınırın dahil olup olmadığı söylenir (MR21).</li>
+</ol>
+<p><em>k</em> = 0 çıkarsa bilinmeyen kaybolmuştur. Geriye kalan sayısal ifade her zaman doğruysa her sayı çözümdür, hiçbir zaman doğru değilse çözüm yoktur. 3(x − 1) = 3x − 3 için yol “her gerçek sayı çözüm” sonucuna varır.</p>
+
+<h3>7.3 İkinci derece ve yüksek derece</h3>
+<p>Önce bütün terimler sola toplanır ve <em>ax</em>² + <em>bx</em> + <em>c</em> = 0 biçimine gelinir. Sonra en kısa yol seçilir:</p>
+<ul>
+<li><strong><em>b</em> = 0 ise</strong> <em>x</em>² = <em>k</em> biçimine getirilir. <em>k</em> &gt; 0 ise iki kök vardır: √<em>k</em> ve −√<em>k</em>. Yalnız pozitifini yazmak MR18 yanılgısıdır. Eşitsizlikte <em>x</em>² &lt; <em>k</em>, −√<em>k</em> &lt; <em>x</em> &lt; √<em>k</em> demektir (MR23).</li>
+<li><strong><em>c</em> = 0 ise</strong> <em>x</em> ortak çarpan olarak dışarı alınır: <em>x</em>(<em>ax</em> + <em>b</em>) = 0. İki tarafı <em>x</em>'e bölmek <em>x</em> = 0 kökünü kaybettirir (MR19).</li>
+<li><strong>Tam sayılarla çarpanlara ayrılıyorsa</strong> çarpanlar yazılır. Baş katsayı 1 ise gerekçe cümlesi “çarpımı <em>c</em>, toplamı <em>b</em> olan iki sayı”dır. Sonra çarpım sıfır kuralı uygulanır: bir çarpım ancak çarpanlarından biri sıfırsa sıfırdır.</li>
+<li><strong>Ayrılmıyorsa</strong> diskriminant kullanılır:</li>
+</ul>
+$$\Delta = b^2 - 4ac, \qquad x = \frac{-b \pm \sqrt{\Delta}}{2a}.$$
+<p>Δ &gt; 0 ise iki, Δ = 0 ise bir gerçek kök vardır, Δ &lt; 0 ise gerçek kök yoktur. İkinci derece eşitsizliklerde kökler bulunduktan sonra işaret incelenir: baş katsayı pozitifse ifade kökler arasında negatif, dışında pozitiftir. Üçüncü ve daha yüksek dereceli denklemler çarpanlarına ayrılabiliyorsa her çarpan kendi tarifiyle ayrı çözülür.</p>
+
+<h3>7.4 Mutlak değer, kök, üs ve payda</h3>
+<p><strong>Mutlak değer.</strong> Önce mutlak değer yalnız bırakılır; bunun için birinci derece tarifi |A| bir bilinmeyenmiş gibi çalıştırılır. Sonra |A| = <em>v</em> iki duruma ayrılır: A = <em>v</em> ya da A = −<em>v</em> (MR20). |A| &lt; <em>v</em> ise −<em>v</em> &lt; A &lt; <em>v</em> olur, |A| &gt; <em>v</em> ise A &lt; −<em>v</em> ya da A &gt; <em>v</em>. Mutlak değer bir uzaklık olduğu için negatif bir sayıya eşit olamaz.</p>
+<p><strong>Köklü denklem.</strong> Kök yalnız bırakılır, iki tarafın karesi alınır ve çıkan polinom denklemi çözülür. Kare almak denkliği bozar: (−3)² ile 3² aynıdır, bu yüzden yeni denklemin fazladan kökü olabilir. Her aday ilk denklemde denenir, tutmayanlar atılır. √(x + 3) = x − 3 için kare alınca x = 1 ve x = 6 çıkar. x = 1'de sol taraf 2, sağ taraf −2 olduğu için atılır; sonuç x = 6.</p>
+<p><strong>Üstel denklem.</strong> İki taraf aynı tabana yazılır: 9 = 3², 27 = 3³, 1/8 = 2⁻³. Bunun için bir sayının tam kuvvet olup olmadığını bulan <code>perfect_power</code> fonksiyonunu kullanıyoruz. Tabanlar eşitse üsler de eşit olmalıdır; 9<sup>x</sup> = 27 için 2<em>x</em> = 3 çıkar.</p>
+<p><strong>Paydada bilinmeyen.</strong> Önce paydaları sıfır yapan değerler yasaklanır. Sonra iki taraf bütün paydaların ortak katıyla çarpılır, çıkan polinom denklemi çözülür ve yasaklı değerler sonuçtan atılır.</p>
+
+<h3>7.5 İfade sadeleştirme</h3>
+<p>Sadece sayı içeren ifadelerde işlem önceliğini “en içteki işlem önce” kuralıyla uygularız. Her turda, çocuklarının hepsi sayı olan düğümler hesaplanır. Ağacın yapısı işlem önceliğini zaten taşıdığı için bu kural parantez içi, üs, çarpma ve toplama sırasını kendiliğinden verir:</p>
+$$2^3 + 4\cdot 2 - (6 - 1) \;\Rightarrow\; 8 + 8 - 5 \;\Rightarrow\; 11.$$
+<p>Değişken içeren ifadelerde sırası sabit beş geçiş var. Her geçiş ağacı aşağıdan yukarı dolaşır ve yalnız kendi türündeki düğümleri değiştirir. Değişiklik olmazsa o adım atlanır. Geçişler sırasıyla şunlardır: kökün ya da üssün içindeki sayıları topla, üs kurallarını uygula, tam kare formülünü yaz, parantezleri aç, benzer terimleri topla. Paydasında bilinmeyen olan ifadelerde son geçiş yerine ortak payda, çarpanlara ayırma ve sadeleştirme gelir. Sadeleşen çarpanın sıfır olamayacağı koşulu da yazılır:</p>
+$$\frac{x^2 - 9}{x^2 - 3x} \;\Rightarrow\; \frac{(x-3)(x+3)}{x(x-3)} \;\Rightarrow\; \frac{x+3}{x}, \qquad x \ne 3.$$
+
+<h3>7.6 Yolu göstermeden önce iki denetim</h3>
+<p>Doğru yolu gösteren bir sistemin yanlış bir satır göstermesi, hiç göstermemesinden kötüdür. Bu yüzden kurulan her yol ekrana çıkmadan önce iki kez denetlenir:</p>
+<ol>
+<li>Ardışık iki satır tek bir ifade ya da tek bir bağıntıysa, öğrencinin satırlarını denetleyen aynı fonksiyonlarla (3. bölüm) denk oldukları sınanır. Denk olmayan bir satır çıkarsa yol hiç gösterilmez. Kare alma gibi denkliği bilerek bozan adımlar işaretlidir ve bu sınavın dışında tutulur.</li>
+<li>Yolun vardığı sonuç, sorunun SymPy ile ayrıca hesaplanan çözüm kümesiyle karşılaştırılır. Tutmazsa yol gösterilmez ve öğrenciye “bu türün adımlarını henüz güvenle yazamıyorum” denir.</li>
+</ol>
+<p>İkinci denetimin bir örneği ilginçti: <em>x</em>/(<em>x</em> − 2) = 2/(<em>x</em> − 2) + 1 denkleminde bizim yolumuz “<em>x</em> ≠ 2 olan her sayı” sonucuna varıyordu. SymPy'nin çözücüsü ise bu denklem için boş küme döndürüyordu. Elle bakınca haklı olan bizdik: <em>x</em> = 5 denklemi sağlıyor (5/3 = 2/3 + 1). İlk sürümde iki hesap tutmadığı için yolu hiç göstermiyorduk. Şimdi bu tür denklemlerde 3.2'deki işaret tablosu çözücüsü ikinci denetimin ölçütü; SymPy ayrıca çalışıyor ve iki sonuç ayrıldığında durum günlüğe yazılıyor. Bir yol herhangi bir denetimden kalırsa soru ve neden ayrı bir “gerileme günlüğü”ne yazılır; böylece hangi soru türünde yol kuramadığımızı sonradan topluca görebiliyoruz.</p>
+
+<h3>7.7 Sistemler, logaritma, trigonometri ve fonksiyon değeri</h3>
+<p><strong>İki bilinmeyenli sistem.</strong> Denklemler <em>ax</em> + <em>by</em> = <em>c</em> biçimine getirilir. Katsayılar determinantı <em>D</em> = <em>a</em>₁<em>b</em>₂ − <em>a</em>₂<em>b</em>₁ sıfırsa denklemler ya aynı doğrudur (sonsuz çözüm) ya da paraleldir (çözüm yok); hangisi olduğu katsayı oranlarıyla söylenir. <em>D</em> ≠ 0 ise yöntem seçilir: bir bilinmeyenin katsayısı 1 ya da −1 ise <strong>yerine koyma</strong> (o bilinmeyeni yalnız bırak, öbür denklemde yerine koy, çöz, geri koy). Değilse <strong>yok etme</strong>: y katsayılarının en küçük ortak katı bulunur, iki denklem uygun sayılarla çarpılır, sonra taraf tarafa toplanır ya da çıkarılır. Her satır 3.5'teki gerektirme denetiminden geçer.</p>
+<p><strong>Logaritma.</strong> Önce tanım kümesi yazılır (logaritmanın içi pozitif). Aynı tabanlı logaritmalar toplama ve çıkarma kurallarıyla birleştirilir; burada MR34 ve MR35 işaretlenir. Sonra log<sub><em>b</em></sub> A = <em>c</em> tanımla A = <em>b</em><sup><em>c</em></sup> biçimine çevrilir, çıkan denklem çözülür ve kökler tanım kümesinde denenir. Tabanlar eşitlenemeyen üstel denklemlerde (2<sup>x</sup> = 5) sonuç logaritmayla yazılır: <em>x</em> = log₂ 5.</p>
+<p><strong>Trigonometri.</strong> Bilinmeyen tek bir trigonometrik terimin içindeyse terim yalnız bırakılır; terimin ikinci derecesi varsa (2 sin² x − sin x − 1 = 0 gibi) önce terim bir bilinmeyen sayılıp çözülür. sin x = <em>c</em> için iki çözüm ailesi vardır: <em>x</em> = α + 360°·<em>k</em> ve <em>x</em> = 180° − α + 360°·<em>k</em>. İkincisini unutmak MR37'dir. Soruda aralık varsa <em>k</em>'nin aralığa düşen değerleri tek tek yazılır; yoksa genel çözüm <em>k</em> ∈ ℤ ile bırakılır. Yalnız özel açılar (paydası 1, 2, 3, 4 ya da 6 olan π katları) adım adım gösterilir; |<em>c</em>| &gt; 1 ise çözüm yoktur.</p>
+<p><strong>Fonksiyon değeri.</strong> “f(x) = 2x + 3 ise f(4)” sorusunda tanımdaki her <em>x</em> yerine parantez içinde 4 yazılır ve işlem önceliğiyle hesaplanır. “f(a) = 10 ise a” sorusu bir denkleme çevrilir ve 7.2'deki tarifle çözülür.</p>
+<p><strong>Ortaokul işlemleri.</strong> Kesir, ondalık ve yüzde içeren sayısal ifadelerde her adımın yanına o adımda sık yapılan ortaokul yanılgısı yazılır: kesirle bölmede “ikinci kesri ters çevir” (MR25), yüzdede “100'e böl” (MR26), ondalık çarpımda virgül (MR27), çift eksi (MR28), işlem önceliği (MR29).</p>
+<p>Ölçüm: alıştırma bankasının 610 sorusunun 598'inde yol kuruldu ve iki denetimden de geçti. Kalan 12'si zaten en sade halindeydi. Elle seçtiğimiz 30'u aşkın soru türünde (sistemin üç durumu, logaritma, trigonometrinin aralıklı ve genel çözümü, fonksiyon değeri, rasyonel denklem ve diğerleri) yolun sonucunu ve işaretlediği yanılgıyı test ediyoruz.</p>
+</section>
+
+<section>
+<h2>8. Çalışma planı</h2>
+<p>Bir hatayı düzeltmek, o hatanın arkasındaki eksiği kapatmak demek değildir. Jüriden gelen soru da tam buydu: sistem öğrencinin eksiğini bulduktan sonra ona neyi, hangi sırayla ve nasıl çalışacağını söyleyebiliyor mu? Plan modülü (<code>plan.py</code>) bunu yapar. Girdisi, öğrencinin o cihazda yaptığı bütün hatalardır: denetlenen çözümlerdeki teşhisler ve alıştırmada seçilen yanlış şıklar.</p>
+
+<h3>8.1 Hangi konular?</h3>
+<p>Hatalar 5. bölümdeki kök neden modeline verilir. Eksik olma olasılığı 0,5'i geçen kazanımlar plana girer; hiçbiri geçmiyorsa en olası olan girer, en fazla dört konu alınır. 0,5 eşiğinin anlamı şudur: bu konunun eksik olması, eksik olmamasından daha olası.</p>
+
+<h3>8.2 Hangi sırayla?</h3>
+<p>Seçilen konular ön koşul grafında topolojik sıraya dizilir. Topolojik sıra, her konunun ön koşullarından sonra geldiği bir sıralamadır. Bunu Kahn algoritmasıyla kurarız:</p>
+<ol>
+<li>Seçilen konular arasında ön koşulu olmayanları “hazır” listesine koy.</li>
+<li>Hazır listesinden eksik olma olasılığı en yüksek olanı al, plana ekle.</li>
+<li>Onu ön koşul olarak bekleyen konulardan ön koşulu kalmayanları hazır listesine koy.</li>
+<li>Liste boşalana kadar 2. adıma dön.</li>
+</ol>
+<p>Bu, bilgi uzayı kuramındaki “öğrenmeye hazır olunan konu” fikrine dayanır (Doignon ve Falmagne, 1985): bir konu, ön koşulları oturmadan kalıcı öğrenilmez. Öğrenci hem birinci derece denklemde (MAT.7.2.2) hem de eşitsizlikte (MAT.9.2.3) hata yaptıysa, eşitsizlik daha olası olsa bile denklem önce gelir.</p>
+
+<h3>8.3 Nasıl?</h3>
+<p>Her konu aynı üç adımla çalışılır:</p>
+<ol>
+<li><strong>Kuralı yanlışıyla yan yana gör (3 dk).</strong> Öğrencinin yaptığı yanılgının kalıbı ile doğru kural alt alta yazılır: <em>k</em>(<em>a</em> + <em>b</em>) = <em>ka</em> + <em>b</em> yanlış, <em>k</em>(<em>a</em> + <em>b</em>) = <em>ka</em> + <em>kb</em> doğru. Konunun ana fikri iki üç cümleyle anlatılır.</li>
+<li><strong>Çözümlü örneği adım adım aç (5 dk).</strong> Alıştırma bankasından o yanılgıyı yoklayan bir soru seçilir ve 7. bölümdeki doğru yol tahmin ederek açılır.</li>
+<li><strong>Hedefli alıştırma (8 dk).</strong> Sorular o yanılgıyı yoklayan sorular arasından gelir. Art arda üç doğru cevapla konu tamam sayılır. Yanlış bir cevap seriyi sıfırlar ve öğrenciye çözümlü örneğe dönmesi önerilir.</li>
+</ol>
+<p>Üç doğruluk ölçütü, ustalık öğrenmesinin (Bloom, 1968) pratikte en çok kullanılan biçimidir. ASSISTments platformunun beceri setleri de aynı ölçütü kullanır (Heffernan ve Heffernan, 2014).</p>
+<p>Bütün konular bittikten sonra bir <strong>karışık tekrar</strong> gelir: plandaki bütün yanılgılardan altı soru, karışık sırayla. Konular karışık gelince öğrenci her soruda hangi kuralın gerektiğine kendisi karar vermek zorunda kalır. Karışık çalışmanın, konuları blok halinde çalışmaktan daha kalıcı olduğu gösterilmiştir (Rohrer ve Taylor, 2007; Rohrer, Dedrick ve Stershic, 2015).</p>
+
+<h3>8.4 Ne zaman?</h3>
+<p>Plan bir takvime dökülür. Günlük süre varsayılan olarak 20 dakikadır. Konu blokları sırayla günlere yerleştirilir; bir blok o güne sığmıyorsa ertesi güne geçer. Her konu, çalışıldığı günden 1, 3 ve 7 gün sonra iki soruyla yeniden sorulur. Aralıklı tekrarın tek oturumda uzun çalışmaktan daha kalıcı olduğu, öğrenme araştırmalarının en sağlam bulgularından biridir (Cepeda ve ark., 2006).</p>
+<p>Örnek: hatalar MR10, MR01 ve MR17 olsun. Plan, “dağılma ve işlem özellikleri” (eksik olma olasılığı %76) ve “denklem ve eşitsizlikler” (%62) konularını çıkarır. İlk gün birinci konu çalışılır. İkinci gün ikinci konu ve birinci konunun ilk tekrarı, üçüncü gün karışık tekrar gelir. Sonrası 4'er dakikalık kısa tekrarlardır ve takvim 9. günde biter. İlk çalışmanın toplamı yaklaşık 38 dakikadır.</p>
+<p>Öğretmen panelinde her öğrencinin satırında bir “çalışma planı” bağlantısı var. Bağlantı, o öğrencinin hatalarıyla kurulmuş planı açar; öğretmen bunu yazdırıp öğrenciye ya da veliye verebilir.</p>
+</section>
+
+<section>
+<h2>9. Alıştırma: her yanlış şık bir yanılgı</h2>
+<p>Alıştırma soruları çoktan seçmelidir ama şıklar rastgele sayılar değildir. Her yanlış şık, bir yanılgı kuralının o soruya uygulanmasıyla <em>hesaplanır</em>. (x + 5)² sorusunda <em>x</em>² + 25 şıkkı MR01'in, 2<em>x</em> + 10 şıkkı MR07'nin çıktısıdır. Öğrencinin seçtiği şık, nerede takıldığını söyler. Öğrenci şık seçmek yerine cevabını yazabilir de; yazılan cevap aynı sınıflara ayrılır.</p>
+<p>İki ayrı soru bankamız var. <strong>Tanı bankası</strong> 50 şablondan 358 soru içeriyor ve 37 yanılgının her birini en az bir soru yokluyor. Banka değiştiği için 6. bölümdeki ölçümler yeni bankayla baştan yapıldı. <strong>Alıştırma bankası</strong> daha geniş: 85 şablon, 610 soru, 13 konu. Tanı şablonlarının hepsine ek olarak ikinci derece denklem, iki tarafında bilinmeyen olan denklem, mutlak değer eşitsizliği, köklü ve üstel denklem, rasyonel ifade, işlem sırası, kesir, yüzde ve ondalık, oran ve orantı, logaritma ve trigonometri şablonları var. Her şablon rastgele küçük tam sayılarla sekiz soru üretir. Hiçbir yanılgıyı yoklamayan sorular bankaya girmez.</p>
+<p>İlk sürümde alıştırma bankadan rastgele bir soru seçiyordu. Denerken hep aynı tip soruların geldiğini fark ettik. Nedeni basitti: bazı şablonlar diğerlerinden çok daha fazla soru üretiyordu ve rastgele seçim onları kayırıyordu. Şimdi seçim şöyle (<code>alistirma.sec</code>):</p>
+<ol>
+<li>İstenen konu ya da hedef yanılgı varsa, ona uyan sorular kalır.</li>
+<li>Son dört soruda kullanılan şablonlar, son sorunun konusu ve daha önce görülen sorular dışarıda bırakılır. Geriye bir şey kalmazsa bu koşullar sırayla gevşetilir.</li>
+<li>Kalan <em>şablonlardan</em> biri eşit olasılıkla seçilir, sonra o şablonun sorularından biri.</li>
+</ol>
+<p>Soru değil şablon seçtiğimiz için çok soru üreten bir şablon alıştırmayı ele geçiremez. Testte otuz ardışık soruda aynı şablon ya da aynı konu art arda hiç gelmedi. Öğrenci isterse üstteki konu düğmelerinden tek bir konu da seçebilir.</p>
+</section>
+
+<section>
+<h2>10. Okuma, koruyucu ve keşif</h2>
+
+<h3>10.1 Fotoğraftan satırlara</h3>
+<p>Okuma, görüntü de anlayabilen yerel bir dil modeliyle yapılır. Modele tek bir iş verilir: kâğıtta yazanı, satır satır ve düzeltmeden yazmak. Model bir satırın doğru mu yanlış mı olduğunu söylemez; öğrencinin hatasını da düzeltmez. Çıktı, her satırın metnini ve kâğıttaki kutusunu içeren yapılandırılmış bir listedir. Görüntü önce uzun kenarı 1024 piksel olacak şekilde küçültülür; ölçümlerimizde bu boyut hem daha hızlı hem de en az 1280 piksel kadar doğruydu.</p>
+<p>Modelin “eminim” demesine güvenmiyoruz. Bir satırın okuma güvenini, modelin o satırı yazarken ürettiği belirteçlerin olasılıklarından hesaplıyoruz:</p>
+$$g(\text{satır}) = \min_{t \,\in\, \text{satır}} P(t).$$
+<p>Yani satırdaki en kararsız karakter, satırın güvenini belirler. Güveni 0,8'in altındaki satırlar ekranda mavi ile işaretlenir ve öğrenciden kontrol etmesi istenir. 210 satırlık ölçümde bu güvenin kalibrasyon hatası 0,037, yanlış okunan satırları ayırt etme gücü (AUROC) 0,999 çıktı.</p>
+<p>Fotoğraf modele gitmeden önce üç düzeltme yapılır. <strong>Eğiklik:</strong> önce düzeltmenin gerekip gerekmediğini ölçtük. Okuma modeli 20° eğik çekilmiş on kâğıdı düzeltmesiz kusursuz okudu (satırların %100'ü), 35°'de ise satırların yalnız %74,2'sini doğru okudu ve on kâğıdın üçünde ilk hatayı kaçırdı. Bu yüzden düzeltme yalnız 25°'den büyük eğikliklerde yapılır. Açıyı bulmak için görüntü −45° ile 45° arasında döndürülür ve her açıda satırların yatay izdüşümüne bakılır. Yazı satırları yatay olduğunda izdüşüm keskin tepeler ve boşluklar verir; bu keskinliği, yani ardışık satır toplamları arasındaki farkların kareleri toplamını en büyük yapan açı seçilir. Kâğıt kenarları ölçümü bozmasın diye yalnız merkezdeki daire kullanılır, harfler satır bantlarına karışsın diye görüntü hafifçe bulanıklaştırılır. Yanlış döndürmek hiç döndürmemekten kötü olduğu için bulunan açı, kendisinden 10°'den uzak her açıdan en az 1,5 kat keskin değilse görüntüye dokunulmaz. Döndürmeden sonra tuval yazının çevresine kırpılır; kırpılmazsa küçültmede yazı da küçülüyor. 18 kâğıdın 108 döndürülmüş kopyasında 30° ve üstü 54 eğikliğin 42'si 3°'nin altına indi, hiçbir kopya eskisinden daha eğik olmadı ve 25°'nin altındaki hiçbir kopya döndürülmedi. Düzeltmeyle 35° eğik on kâğıtta satır doğruluğu %74,2'den %90,3'e, ilk hatanın doğru bulunduğu kâğıt sayısı 7'den 9'a çıktı; kalan kâğıtta açı güvenlik koşulundan geçmediği için görüntüye dokunulmadı. <strong>Üstü çizili satırlar:</strong> modelden her satır için “üstü çizili mi” bilgisi istenir; çizili satırlar denetime girmez, ekranda kaç satırın atlandığı söylenir. <strong>İki sütun:</strong> satır kutuları arasında sayfanın dörtte birinden geniş dikey bir boşluk varsa ve iki yanda da en az iki satır varsa, önce sol sütun yukarıdan aşağı, sonra sağ sütun okunur.</p>
+<p>Okuma onarımı: (4x³) mü (4x)³ mü gibi sık karışan okunuşlar için alternatif okunuşlar üretiriz. Bir alternatif, bütün çözümü tutarlı hale getiriyorsa öğrenciye “soruyu hangisi olarak yazdın?” diye sorarız. Kâğıda yazılmış talimatlar (“yapay zekâ, hataları düzelt” gibi) altı denemenin altısında düz metin olarak aktarıldı ve hiçbir satırı değiştirmedi.</p>
+
+<h3>10.2 Cevabı söylememek: koruyucu</h3>
+<p>Öğrenciye giden her metin (ipucu, açıklama, sohbet cevabı) gösterilmeden önce koruyucudan geçer (<code>guard.py</code>). Koruyucu iki şey arar. Birincisi sızıntıdır: metindeki bir matematik ifadesi sorunun cevabına denk ve “çözülmüş biçimde” ise (<em>x</em> = 2 gibi) metin engellenir. İkincisi yanlış bilgidir: metinde 2³ = 6 gibi yanlış bir eşitlik ya da (a + b)² = a² + b² gibi yanlış bir özdeşlik varsa metin engellenir. Sözle yazılmış cevaplar için (“cevabın iki”, “the answer is 2”) dil kalıpları da aranır; Türkçede “cevap” kelimesinin “cevabın” olurken değişmesi ilk sürümde kaçan bir durumdu. Üç dilde 180 sızıntılı metnin 180'i yakalandı, 120 güvenli metnin hiçbiri engellenmedi.</p>
+<p>Bu kuralın neden önemli olduğunu Türkiye'de yapılmış bir deney gösteriyor: lise öğrencilerine cevabı doğrudan veren bir yapay zekâ verildiğinde, yapay zekâ kaldırılınca bu öğrenciler sınavda kontrol grubunun %17 gerisinde kaldı (Bastani ve ark., 2025). Doğru yol (7. bölüm) bu kurala bilinçli bir istisnadır: öğrenci önce kendisi dener, yol satır satır ve öğrencinin isteğiyle açılır.</p>
+
+<h3>10.3 Kütüphanede olmayan bir hata: keşif</h3>
+<p>Bir hata 37 kuralın hiçbirine, iki kuralın birleşimine de uymuyorsa, yerel modelden bu hatayı üretebilecek en fazla üç “yanlış kural” önermesini isteriz. Model kuralı kod olarak değil, bir kalıp olarak yazar: “(a+b)^n -&gt; a^n + b^n”. Böylece modelin ürettiği hiçbir şey çalıştırılmaz. Her öneri dört sınavdan geçer:</p>
+<ol>
+<li><strong>Açıklama:</strong> kural önceki satıra uygulanınca öğrencinin satırı çıkıyor mu?</li>
+<li><strong>Yanlışlık:</strong> kural gerçekten yanlış mı? Doğru bir dönüşüm yanılgı olamaz; karşı örnek aranır.</li>
+<li><strong>Genellik:</strong> kalıbın harflerine rastgele ifadeler konarak 12 örnek kurulur; kural bunların en az yarısında yanlış sonuç vermeli.</li>
+<li><strong>Yenilik:</strong> bu örneklerin en az yarısında mevcut kurallardan hiçbiri aynı sonucu üretmemeli.</li>
+</ol>
+<p>Dördünü geçen öneri “aday” olarak kaydedilir ve kütüphaneye ancak öğretmen onaylarsa girer.</p>
+</section>
+
+<section>
+<h2>11. Öğretmen paneli: yarın hangi konuyu anlatmalı?</h2>
+<p>Sınıftaki her öğrenci için 5. bölümdeki model ayrı çalışır ve her öğrenci-kazanım çifti için bir eksik olma olasılığı <em>p</em><sub>o,t</sub> çıkar. Öğretmenin sorusu şudur: bir derste iki konu anlatabilirsem hangilerini seçmeliyim? Bunu bir kapsama fonksiyonuyla yazıyoruz:</p>
+$$f(S) = \sum_{o} \left[ 1 - \prod_{t \in S} (1 - p_{o,t}) \right].$$
+<p>Köşeli parantezin içi, <em>S</em> konuları anlatılırsa <em>o</em> öğrencisinin eksiğinin bu konulardan en az birinde olma olasılığıdır. Toplam, “eksiği kapanması beklenen öğrenci sayısı”dır. Bu fonksiyon azalan getirilidir: ikinci konuyu eklemek, birincinin zaten kapsadığı öğrenciler için daha az değer katar. Böyle fonksiyonlarda her adımda en çok değer katan konuyu eklemek (açgözlü seçim), en iyi seçimin en az (1 − 1/e) ≈ %63'ünü garanti eder (Nemhauser, Wolsey ve Fisher, 1978). Kazanım sayısı küçük olduğu için en iyi seçimi tam taramayla da hesaplayıp ikisini yan yana gösteriyoruz.</p>
+<p>Panel ayrıca sınıfın en sık yanılgılarını, öğrenci başına eksik haritasını, her öğrenci için bir veli kartını ve 8. bölümdeki çalışma planını verir. Öğrenci adları yalnız öğretmenin bilgisayarında tutulur.</p>
+</section>
+
+<section>
+<h2>12. Kod haritası</h2>
+<p>Arka uç Python ile yazıldı ve FastAPI üzerinden bir HTTP arayüzü sunar. Ön yüz düz HTML, CSS ve JavaScript'tir; derleme adımı yoktur. Bütün dosyalar <code>backend/adim/</code> altında:</p>
+<table class="uzun">
+<thead><tr><th>Dosya</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td>parse.py</td><td>Metni ifade ağacına çevirir; yazım farklarını düzeltir</td></tr>
+<tr><td>verify.py</td><td>İfade ve bağıntı denkliği, karşı örnek, yanılma sınırı, tanım kümesi notu</td></tr>
+<tr><td>malrules.py</td><td>37 yanılgı kuralı, ağaçta konum konum uygulama, tek ve iki kurallı teşhis</td></tr>
+<tr><td>fonksiyon.py</td><td>“f(x) = … ise f(4)” ve “f(a) = k” sorularını denetlenebilir biçime çevirir</td></tr>
+<tr><td>curriculum.py</td><td>Kazanımlar, ön koşul kenarları, gürültülü-VEYA kök neden modeli</td></tr>
+<tr><td>servis.py</td><td>Bir çözümün bütün analizini bir araya getirir</td></tr>
+<tr><td>aciklama.py, dil.py</td><td>Altı adımlı açıklama; üç dilde metinler</td></tr>
+<tr><td>guard.py</td><td>Cevap sızıntısı ve yanlış bilgi koruyucusu</td></tr>
+<tr><td>cozum.py</td><td>Doğru yolu adım adım kurar ve iki kez denetler</td></tr>
+<tr><td>plan.py</td><td>Hatalardan çalışma planı ve takvim çıkarır</td></tr>
+<tr><td>tani.py</td><td>Tanı bankası, Bayes güncellemesi, bilgi kazancıyla soru seçimi</td></tr>
+<tr><td>alistirma.py</td><td>Alıştırma bankası ve karışık sırayla soru seçimi</td></tr>
+<tr><td>sinif.py</td><td>Öğretmen paneli, kapsama fonksiyonu, açgözlü konu seçimi</td></tr>
+<tr><td>reader.py</td><td>Eğiklik düzeltme, iki sütun, çizili satır; fotoğraftan okuma ve okuma güveni</td></tr>
+<tr><td>kesif.py, sohbet.py</td><td>Yanılgı keşfi ve öğrenci sohbeti</td></tr>
+<tr><td>app.py</td><td>HTTP uçları ve sayfalar</td></tr>
+</tbody>
+</table>
+<p>En çok kullanılan uçlar: <code>POST /api/denetle</code> (satırları denetle), <code>POST /api/oku</code> (fotoğrafı oku), <code>POST /api/cozum</code> (doğru yol; isteğe bağlı olarak öğrencinin son doğru satırından), <code>POST /api/plan</code> (görülen yanılgılardan plan), <code>GET /api/alistirma</code> (konu, yanılgı ve son görülen sorulara göre bir sonraki soru), <code>POST /api/tani</code> (kısa tanının bir sonraki sorusu) ve <code>GET /api/sinif/&lt;kod&gt;</code> (öğretmen paneli). Öğrencinin hata geçmişi ve ustalık serileri sunucuda değil, öğrencinin kendi tarayıcısında tutulur.</p>
+</section>
+
+<section>
+<h2>13. Ölçümler ve testler</h2>
+<table>
+<thead><tr><th>Ne ölçtük</th><th>Sonuç</th></tr></thead>
+<tbody>
+<tr><td colspan="2">İlk üç satır 23 kurallı sürümle ölçüldü; 37 kurala geçişte bu deney yeniden yapılmadı.</td></tr>
+<tr><td>Hatalı 35 çözümde ilk hatayı bulma</td><td>Indium 35/35; aynı model düşünerek 35/35</td></tr>
+<tr><td>Doğru ama alışılmadık 24 çözüme “hata var” deme</td><td>Indium 0/24; model düşünmeden 9/24, düşünerek 1/24</td></tr>
+<tr><td>Karar başına süre</td><td>Indium 0,02 sn; model düşünerek 14,8 sn</td></tr>
+<tr><td>Her yanılgının tipik vakasında doğru teşhis</td><td>37/37</td></tr>
+<tr><td>Sentetik kâğıtlarda satır okuma (1024 px)</td><td>%100, medyan 11,1 sn</td></tr>
+<tr><td>20° eğik 10 kâğıt, düzeltmesiz</td><td>satırların %100'ü, 10/10 kâğıtta ilk hata</td></tr>
+<tr><td>35° eğik 10 kâğıt, düzeltmesiz / düzeltmeli</td><td>%74,2 ve 7/10 / %90,3 ve 9/10</td></tr>
+<tr><td>Eğiklik açısı (108 kopya)</td><td>30° ve üstünün 42/54'ü 3°'nin altına; 0 kötüleşme</td></tr>
+<tr><td>Okuma güveni</td><td>ECE 0,037; AUROC 0,999</td></tr>
+<tr><td>Kısa tanı, hata sonrası (39 hipotez)</td><td>2,6 soruda %93,7 (23 kuralla 2,3 soruda %95,8)</td></tr>
+<tr><td>Kısa tanı, aynı satırda iki yanılgı</td><td>2,3 soruda %98,8</td></tr>
+<tr><td>Kısa tanı, sıfırdan tarama</td><td>7,0 soruda %64,2</tr>
+<tr><td>Koruyucu</td><td>180/180 sızıntı yakalandı; 0/120 yanlış engel</td></tr>
+<tr><td>Kâğıda yazılmış talimat</td><td>6/6 denemede hata korundu, cevap eklenmedi</td></tr>
+<tr><td>Doğru yol</td><td>610 sorunun 598'inde yol kuruldu; kalan 12 zaten sade</td></tr>
+<tr><td>Birim testleri</td><td>210 test, hepsi geçiyor</td></tr>
+</tbody>
+</table>
+<p>Testler doğrulayıcıyı, ayrıştırıcıyı, defter yazımlarını, 37 kuralın her birini, iki kurallı teşhisi, sistemleri, meşru genişlemeyi, ikincil hataları, eğiklik ve iki sütun düzeltmesini, koruyucuyu, açıklamaları, kısa tanıyı, doğru yolu, planı ve alıştırma seçimini ayrı ayrı sınıyor. Çalıştırmak için <code>backend</code> klasöründe <code>pytest</code> yeterli.</p>
+</section>
+
+<section>
+<h2>14. Neyi henüz bilmiyoruz</h2>
+<ul>
+<li><strong>Gerçek öğrenci verisi az.</strong> Ölçümlerin çoğu sentetik kâğıtlarda ya da modelimizden üretilmiş sanal öğrencilerde yapıldı. Gerçek öğrenci fotoğrafı olarak elimizde yalnız yedi sayfa var. Sınıf içi bir deneme şart.</li>
+<li><strong>Ön koşul kenarları doğrulanmadı.</strong> Kök neden modeli ve plan sırası bu kenarlara dayanıyor; öğretmenlerin gözden geçirmesi gerekiyor.</li>
+<li><strong>Planın etkisi ölçülmedi.</strong> Planın her adımı araştırmayla destekleniyor, ama bu planın kendisinin öğrenmeyi artırdığını henüz göstermedik. Bunun için iki gruplu bir sınıf deneyi gerekiyor.</li>
+<li><strong>Kapsam.</strong> Sistemlerde yalnız iki bilinmeyenli doğrusal sistemler var. Trigonometride yalnız özel açılar adım adım gösteriliyor. Geometri, türev, limit ve integral yok; bu sorularda Indium denetleyemediğini söylüyor. Birden fazla mutlak değer ya da kök içeren denklemlerde yol kurulmuyor.</li>
+<li><strong>Program eşlemesi.</strong> TYMM'de iki bilinmeyenli sistemler ve f(a) hesabı için ayrı bir kazanım bulamadık; bunları en yakın kazanımlara (MAT.9.2.3 ve MAT.9.2.1) bağladık. Bu eşlemenin de öğretmen gözüyle kontrol edilmesi gerekiyor.</li>
+<li><strong>Daha çok hipotez, daha zor tanı.</strong> Yanılgı sayısı 23'ten 37'ye çıkınca kısa tanının işi zorlaştı; 6. bölümdeki ölçüm bunu sayıyla gösteriyor.</li>
+<li><strong>Parametreler varsayım.</strong> 0,25 öncül, 0,6 ve 0,35 bağlantı güçleri, 0,1 dikkatsizlik payı literatürden ve sağduyudan geliyor. Gerçek veriyle yeniden kestirilmeleri gerekiyor.</li>
+</ul>
+</section>
+
+<section class="kaynaklar">
+<h2>Kaynaklar</h2>
+<ul>
+<li>Bastani, H. ve ark. (2025). Generative AI without guardrails can harm learning. <em>PNAS</em>, 122(26).</li>
+<li>Bloom, B. S. (1968). Learning for mastery. <em>Evaluation Comment</em>, 1(2).</li>
+<li>Brown, J. S., Burton, R. R. (1978). Diagnostic models for procedural bugs in basic mathematical skills. <em>Cognitive Science</em>, 2(2).</li>
+<li>Cepeda, N. J. ve ark. (2006). Distributed practice in verbal recall tasks. <em>Psychological Bulletin</em>, 132(3).</li>
+<li>Chi, M. T. H. ve ark. (1989). Self-explanations: How students study and use examples in learning to solve problems. <em>Cognitive Science</em>, 13(2).</li>
+<li>Doignon, J.-P., Falmagne, J.-C. (1985). Spaces for the assessment of knowledge. <em>International Journal of Man-Machine Studies</em>, 23(2).</li>
+<li>Heffernan, N. T., Heffernan, C. L. (2014). The ASSISTments ecosystem. <em>International Journal of Artificial Intelligence in Education</em>, 24(4).</li>
+<li>Kahn, A. B. (1962). Topological sorting of large networks. <em>Communications of the ACM</em>, 5(11).</li>
+<li>Lindley, D. V. (1956). On a measure of the information provided by an experiment. <em>Annals of Mathematical Statistics</em>, 27(4).</li>
+<li>Nemhauser, G. L., Wolsey, L. A., Fisher, M. L. (1978). An analysis of approximations for maximizing submodular set functions. <em>Mathematical Programming</em>, 14.</li>
+<li>Payne, S. J., Squibb, H. R. (1990). Algebra mal-rules and cognitive accounts of error. <em>Cognitive Science</em>, 14(3).</li>
+<li>Pearl, J. (1988). <em>Probabilistic Reasoning in Intelligent Systems</em>. Morgan Kaufmann.</li>
+<li>Renkl, A. (2014). Toward an instructionally oriented theory of example-based learning. <em>Cognitive Science</em>, 38(1).</li>
+<li>Rohrer, D., Taylor, K. (2007). The shuffling of mathematics problems improves learning. <em>Instructional Science</em>, 35(6).</li>
+<li>Rohrer, D., Dedrick, R. F., Stershic, S. (2015). Interleaved practice improves mathematics learning. <em>Journal of Educational Psychology</em>, 107(3).</li>
+<li>Schwartz, J. T. (1980). Fast probabilistic algorithms for verification of polynomial identities. <em>Journal of the ACM</em>, 27(4).</li>
+<li>Sleeman, D. (1984). An attempt to understand students' understanding of basic algebra. <em>Cognitive Science</em>, 8(4).</li>
+<li>Sweller, J., Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. <em>Cognition and Instruction</em>, 2(1).</li>
+<li>Zippel, R. (1979). Probabilistic algorithms for sparse polynomials. <em>EUROSAM '79</em>, Springer LNCS 72.</li>
+</ul>
+</section>

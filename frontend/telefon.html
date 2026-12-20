@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indium · Telefonda</title>
+  <link rel="stylesheet" href="/style.css?v=7">
+  <style>
+    .telefon-sayfa { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 64px;
+      align-items: center; max-width: var(--genislik); margin: 0 auto; padding: 28px 32px 36px; }
+    .telefon-metin h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.08;
+      letter-spacing: -0.02em; margin: 0 0 16px; }
+    .telefon-metin p { max-width: 44ch; margin: 0 0 14px; line-height: 1.65; }
+    .telefon-metin .not { color: var(--soluk); font-size: .9rem; }
+    .ekran-sec { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 0; }
+    .ekran-sec button { font: inherit; font-size: .9rem; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--cizgi);
+      background: transparent; color: var(--murekkep); cursor: pointer; transition: background .3s cubic-bezier(0.22,1,0.36,1); }
+    .ekran-sec button[aria-pressed="true"] { background: var(--murekkep); color: var(--kagit, #F9F8F5); border-color: var(--murekkep); }
+    .ekran-sec button:focus-visible { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+
+    .cerceve-kap { --olcek: 1; width: calc(417px * var(--olcek)); height: calc(876px * var(--olcek)); }
+    .cerceve { width: 417px; height: 876px; transform: scale(var(--olcek)); transform-origin: top left; position: relative;
+      border-radius: 67px; background: #1C1C1E; padding: 12px;
+      box-shadow: inset 0 0 0 1.5px #3A3A3C, inset 0 0 0 5px #141413, 0 30px 60px -20px rgba(20,20,19,.35); }
+    .cerceve::before, .cerceve::after { content: ""; position: absolute; background: #2C2C2E; border-radius: 2px; }
+    .cerceve::before { left: -3px; top: 190px; width: 3px; height: 64px; box-shadow: 0 84px 0 #2C2C2E; }
+    .cerceve::after { right: -3px; top: 240px; width: 3px; height: 100px; }
+    .ekran { position: relative; width: 393px; height: 852px; border-radius: 55px; overflow: hidden; background: #F9F8F5; }
+    .ekran iframe { position: absolute; inset: 0; width: 393px; height: 852px; border: 0; padding-top: 54px; box-sizing: border-box; background: #F9F8F5; }
+    .durum { position: absolute; inset: 0 0 auto; height: 54px; display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 34px 0 46px; font: 600 16px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; color: #141413; z-index: 2; background: #F9F8F5; }
+    .ada { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 20px; background: #000; z-index: 3; }
+    .simgeler { display: flex; gap: 6px; align-items: center; }
+    .simgeler i { display: block; background: #141413; }
+    .cubuk { width: 3px; border-radius: 1px; }
+    .pil { width: 25px; height: 12px; border-radius: 4px; border: 1.5px solid rgba(20,20,19,.4); background: none !important; position: relative; }
+    .pil::after { content: ""; position: absolute; inset: 1.5px; right: 5px; background: #141413; border-radius: 2px; }
+    .ev { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #141413; z-index: 3; }
+    @media (max-width: 900px) { .telefon-sayfa { grid-template-columns: 1fr; justify-items: center; gap: 32px; } }
+    @media (prefers-reduced-motion: reduce) { .ekran-sec button { transition: none; } }
+</style>
+</head>
+<body>
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="/">Indium</a>
+      <nav class="sayfalar" aria-label="Sayfalar">
+        <a href="/">Çöz</a>
+        <a href="/#alistirma">Alıştır</a>
+        <a href="/ogretmen">Öğretmen</a>
+        <a href="/kanit">Nasıl çalışır</a>
+        <a href="/telefon" aria-current="page">Telefonda</a>
+      </nav>
+    </div>
+    <div class="cetvel" aria-hidden="true"></div>
+  </header>
+
+  <main class="telefon-sayfa">
+    <div class="telefon-metin">
+      <h1>Öğrencinin telefonunda</h1>
+      <p>Sağdaki ekran bir resim değil: aynı site, bir iPhone’un ekran ölçüsünde (393 × 852) çalışıyor. Dokunabilir, yazabilir, fotoğraf yükleyebilirsin.</p>
+      <p>Sınıfta tek bir bilgisayar sunucu olur; öğrenciler okulun Wi‑Fi ağı üzerinden kendi telefonlarıyla bağlanır. İnternet gerekmez, fotoğraf o bilgisayardan dışarı çıkmaz.</p>
+      <div class="ekran-sec" role="group" aria-label="Telefonda açılacak sayfa">
+        <button type="button" data-yol="/" aria-pressed="true">Çöz</button>
+        <button type="button" data-yol="/#alistirma">Alıştır</button>
+        <button type="button" data-yol="/kanit">Nasıl çalışır</button>
+        <button type="button" data-yol="/ogretmen?kod=ORNEK">Öğretmen</button>
+      </div>
+      <p class="not" style="margin-top:22px">Kendi telefonunda denemek için sunucuyu yerel ağa açık başlat (uvicorn’a <code>--host 0.0.0.0</code>), sonra aynı Wi‑Fi’daki telefonun tarayıcısına bilgisayarın yerel IP adresini ve 8765 bağlantı noktasını yaz.</p>
+    </div>
+
+    <div class="cerceve-kap" id="kap">
+      <div class="cerceve">
+        <div class="ekran">
+          <div class="ada" aria-hidden="true"></div>
+          <div class="durum" aria-hidden="true">
+            <span id="saat">9:41</span>
+            <span class="simgeler">
+              <i class="cubuk" style="height:4px"></i><i class="cubuk" style="height:6px"></i><i class="cubuk" style="height:8px"></i><i class="cubuk" style="height:10px"></i>
+              <i class="pil"></i>
+            </span>
+          </div>
+          <iframe id="ekran" src="/" title="Indium, iPhone ekranında"></iframe>
+          <div class="ev" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const kap = document.getElementById("kap");
+    function olcekle() {
+      const ust = document.querySelector(".ust").getBoundingClientRect().height + 64;
+      const yer = window.innerHeight - ust;
+      kap.style.setProperty("--olcek", Math.min(1, Math.max(0.5, yer / 876)).toFixed(3));
+    }
+    olcekle();
+    addEventListener("resize", olcekle);
+    const saat = () => { const d = new Date(); document.getElementById("saat").textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`; };
+    saat(); setInterval(saat, 20000);
+    document.getElementById("ekran").addEventListener("load", (e) => {
+      try {
+        const st = e.target.contentDocument.createElement("style");
+        st.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}";
+        e.target.contentDocument.head.appendChild(st);
+      } catch (_) {  }
+    });
+    document.querySelectorAll(".ekran-sec button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".ekran-sec button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      document.getElementById("ekran").src = b.dataset.yol;
+    }));
+</script>
+</body>
+</html>

@@ -1,0 +1,1939 @@
+{
+ "kod": "ORNEK",
+ "kayitlar": [
+  {
+   "zaman": 0,
+   "ogrenci": "Ada",
+   "soru": "7 - (x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR09",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ada",
+   "soru": "(4x)^2 + x^2 * x^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ada",
+   "soru": "4^0 + 4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ada",
+   "soru": "2^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ada",
+   "soru": "2(x + 2) = 32",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR10",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ada",
+   "soru": "3(x + 3) + x^2 * x^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Baran",
+   "soru": "9^0 + 1",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Baran",
+   "soru": "7 - (x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR09",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Baran",
+   "soru": "(x + 2)^2 - 2(x + 3)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07",
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Baran",
+   "soru": "(x + 4)^2 - x^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Baran",
+   "soru": "-5x + 2 < 20",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Baran",
+   "soru": "5^(-1) + 8^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Cemre",
+   "soru": "4^(-1) + 9^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Cemre",
+   "soru": "15 - (x + 4) = 1",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Cemre",
+   "soru": "(3x + 5)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Cemre",
+   "soru": "(x + 5)/x",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR06",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Cemre",
+   "soru": "2(x + 2) = 32",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR15",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Cemre",
+   "soru": "9 - (x + 5) + 5^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08",
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Deniz",
+   "soru": "(x + 5)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Deniz",
+   "soru": "-2x + 4 < 11",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR14",
+    "MR15",
+    "MR16",
+    "MR17"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Deniz",
+   "soru": "3(x + 3) - (x + 6)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Deniz",
+   "soru": "9 - (x + 3) + 3^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR08",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Deniz",
+   "soru": "12/(3 + 2)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR06",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Deniz",
+   "soru": "(x + 6)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ece",
+   "soru": "7/(2 + 1)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR13",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ece",
+   "soru": "(x + 2)^2 - 2(x + 3)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR10",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ece",
+   "soru": "x(x + 4) = 9x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR10",
+    "MR19"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ece",
+   "soru": "8^0 + 3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ece",
+   "soru": "(x + 3)^2 - x^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Ece",
+   "soru": "x^2 = 16",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Furkan",
+   "soru": "(x + 3)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Furkan",
+   "soru": "3^2 * 3^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Furkan",
+   "soru": "x(x + 4) = 9x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR19",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Furkan",
+   "soru": "(x + 3)^2 = x^2 + 27",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR15",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Furkan",
+   "soru": "5^(-1) + 6^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Furkan",
+   "soru": "5^0 + (x^2)^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR04",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Gül",
+   "soru": "9 - (x + 2)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Gül",
+   "soru": "3(x + 2) - (x + 6) = 13",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR15",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Gül",
+   "soru": "x^2 = 4",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07",
+    "MR18"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Gül",
+   "soru": "(x^4)^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Gül",
+   "soru": "x^2 = 25",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR18",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Gül",
+   "soru": "(x + 3)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Hasan",
+   "soru": "(4x)^2 + x^3 * x^5",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR03",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Hasan",
+   "soru": "(x + 4)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Hasan",
+   "soru": "2(x + 2) = 32",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR15",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Hasan",
+   "soru": "2(x + 1) = 25",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR16",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Hasan",
+   "soru": "(x + 2)/x",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR06",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Hasan",
+   "soru": "-2x + 5 < 15",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR16",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Irmak",
+   "soru": "x^3 * x^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Irmak",
+   "soru": "x^2 = 16",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07",
+    "MR18"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Irmak",
+   "soru": "9 - (x + 5) + 5^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08",
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Irmak",
+   "soru": "2(x + 2) = 32",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Irmak",
+   "soru": "(x + 3)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Irmak",
+   "soru": "3^2 * 3^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Jale",
+   "soru": "1/3 + 1/6",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR12"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Jale",
+   "soru": "(4x)^2 + x^3 * x^5",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Jale",
+   "soru": "2(x + 2) - (x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Jale",
+   "soru": "x^2 * x^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Jale",
+   "soru": "(x + 5)/x",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR13",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Jale",
+   "soru": "2^2 * 2^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Kerem",
+   "soru": "11 - (x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Kerem",
+   "soru": "3^2 * 3^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Kerem",
+   "soru": "x^2 = 36",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07",
+    "MR18"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Kerem",
+   "soru": "(x + 2)/x",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR10",
+    "MR13"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Kerem",
+   "soru": "3^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Kerem",
+   "soru": "3^(-2)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Lale",
+   "soru": "5^(-1) + 6^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR06",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Lale",
+   "soru": "3x + 8 = 21",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR15",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Lale",
+   "soru": "(x + 2)^2 - 2(x + 3)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Lale",
+   "soru": "(x + 4)^2 = x^2 + 25",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Lale",
+   "soru": "(3x + 4)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Lale",
+   "soru": "2(x + 4) - (x + 2) = 15",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Mert",
+   "soru": "(x + 4)^2 - 3(x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07",
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Mert",
+   "soru": "(x + 3)^2 - 4(x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07",
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Mert",
+   "soru": "x^2 = 4",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07",
+    "MR18"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Mert",
+   "soru": "x^2 = 9",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07",
+    "MR18"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Mert",
+   "soru": "8 - (x + 2)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Mert",
+   "soru": "(x^4)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR04",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Nisa",
+   "soru": "7 - (x + 5)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Nisa",
+   "soru": "3x + 5 = 35",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR14",
+    "MR15",
+    "MR16"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Nisa",
+   "soru": "11 - (x + 5) = 4",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR09",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Nisa",
+   "soru": "5^0 + (x^3)^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR04",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Nisa",
+   "soru": "1/3 + 1/5",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR12",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Nisa",
+   "soru": "(x + 5)^2 = x^2 + 34",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Onur",
+   "soru": "3x + 5 = 34",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Onur",
+   "soru": "3x + 8 = 21",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR14",
+    "MR15",
+    "MR16"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Onur",
+   "soru": "2(x + 4)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR10",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Onur",
+   "soru": "3(x + 3) - (x + 6) = 18",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09",
+    "MR10",
+    "MR14",
+    "MR15",
+    "MR16"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Onur",
+   "soru": "(x + 5)^2 = x^2 + 23",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07",
+    "MR14",
+    "MR15",
+    "MR16"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Onur",
+   "soru": "(x + 2)^2 - 3(x + 1)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07",
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Pelin",
+   "soru": "3^2 * 3^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Pelin",
+   "soru": "5x + 2 = 39",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR14",
+    "MR15",
+    "MR16"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Pelin",
+   "soru": "sqrt(36 + 64)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR02"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Pelin",
+   "soru": "(3x)^2 + x^2 * x^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Pelin",
+   "soru": "x(x + 1) = 10x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR10",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Pelin",
+   "soru": "2(x + 3) - (x + 5)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Rüzgar",
+   "soru": "2^(-1)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR06",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Rüzgar",
+   "soru": "sqrt(64 + 36)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR02",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Rüzgar",
+   "soru": "x(x + 4) = 8x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR10",
+    "MR19"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Rüzgar",
+   "soru": "(x + 6)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Rüzgar",
+   "soru": "3(x + 4) - (x + 3)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR10",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Rüzgar",
+   "soru": "4(x + 5) + x^2 * x^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Selin",
+   "soru": "(2x + 1)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Selin",
+   "soru": "x^2 = 49",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Selin",
+   "soru": "6/(2 + 1)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR11",
+    "MR13"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Selin",
+   "soru": "(2x)^3 - (x^2)^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR04",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Selin",
+   "soru": "1/3 + 1/4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR12"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Selin",
+   "soru": "9/(1 + 3)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR11",
+    "MR13"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Tuna",
+   "soru": "x(x + 5) = 7x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR10",
+    "MR19"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Tuna",
+   "soru": "12 - (x + 2) = 1",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09",
+    "MR14"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Tuna",
+   "soru": "(x + 2)^2 = x^2 + 28",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Tuna",
+   "soru": "5(x + 1) = 29",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR10",
+    "MR14",
+    "MR15",
+    "MR16"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Tuna",
+   "soru": "(x + 9)/x",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR10",
+    "MR13"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Tuna",
+   "soru": "x(x + 4) = 9x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR19",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Umut",
+   "soru": "3x + 6 = 29",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR14",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Umut",
+   "soru": "(4x + 1)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Umut",
+   "soru": "(2x)^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR05",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Umut",
+   "soru": "(x + 2)^2 - 3(x + 3)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07",
+    "MR09",
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Umut",
+   "soru": "(5x)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR05",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Umut",
+   "soru": "9 - (x + 5) + 7^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08",
+    "MR09"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Vera",
+   "soru": "x^4 * x^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Vera",
+   "soru": "1/2 + 1/4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR12"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Vera",
+   "soru": "1/3 + 1/4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR12"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Vera",
+   "soru": "2^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Vera",
+   "soru": "3^3 * 3^3",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Vera",
+   "soru": "9 - (x + 5) = 2",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR09",
+    "MR14"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Yağız",
+   "soru": "(x + 2)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Yağız",
+   "soru": "2^(-1)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Yağız",
+   "soru": "3(x + 3) - (x + 3) = 18",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR09",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Yağız",
+   "soru": "x^2 * x^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Yağız",
+   "soru": "(2x + 1)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR01",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Yağız",
+   "soru": "5(x + 6) = 30",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR10",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Zeynep",
+   "soru": "9^0 + 2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Zeynep",
+   "soru": "1/2 + 1/6",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR12"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Zeynep",
+   "soru": "x(x + 1) = 10x",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR10",
+    "MR19"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Zeynep",
+   "soru": "4(x + 6)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR10"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Zeynep",
+   "soru": "(2x + 1)^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR01",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Zeynep",
+   "soru": "4(x + 3) + x^2 * x^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Arda",
+   "soru": "4^(-1) + 7^0",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR08"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Arda",
+   "soru": "(2x)^2 + x^3 * x^5",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": false,
+   "hata_satiri": 1,
+   "kural": "MR07",
+   "firsat": []
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Arda",
+   "soru": "x^2 = 16",
+   "mod": "coz",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR07",
+    "MR18"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Arda",
+   "soru": "x^2 * x^4",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Arda",
+   "soru": "3(x + 1) + x^3 * x^2",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR03",
+    "MR07"
+   ]
+  },
+  {
+   "zaman": 0,
+   "ogrenci": "Arda",
+   "soru": "12/(1 + 2)",
+   "mod": "sadelestir",
+   "satirlar": [],
+   "dogru": true,
+   "hata_satiri": null,
+   "kural": null,
+   "firsat": [
+    "MR06",
+    "MR11",
+    "MR13"
+   ]
+  }
+ ],
+ "sentetik": true,
+ "gercek_eksik": {
+  "Ada": [
+   "MAT.7.1.4",
+   "MAT.9.1.1",
+   "MAT.9.1.4"
+  ],
+  "Baran": [
+   "MAT.9.1.4",
+   "MAT.9.2.3"
+  ],
+  "Cemre": [
+   "MAT.7.1.4",
+   "MAT.8.1.1",
+   "MAT.9.2.3"
+  ],
+  "Deniz": [
+   "MAT.8.1.1"
+  ],
+  "Ece": [
+   "MAT.7.1.4",
+   "MAT.7.2.2",
+   "MAT.8.1.1",
+   "MAT.9.1.4"
+  ],
+  "Furkan": [
+   "MAT.9.2.3"
+  ],
+  "Gül": [
+   "MAT.7.2.2",
+   "MAT.8.1.1",
+   "MAT.8.1.2",
+   "MAT.9.1.4",
+   "MAT.9.2.3"
+  ],
+  "Hasan": [
+   "MAT.9.1.1",
+   "MAT.9.2.3"
+  ],
+  "Irmak": [
+   "MAT.7.1.4"
+  ],
+  "Jale": [
+   "MAT.7.1.4"
+  ],
+  "Kerem": [],
+  "Lale": [
+   "MAT.7.2.2",
+   "MAT.8.1.1",
+   "MAT.9.2.3"
+  ],
+  "Mert": [],
+  "Nisa": [
+   "MAT.9.1.4"
+  ],
+  "Onur": [],
+  "Pelin": [
+   "MAT.7.2.1"
+  ],
+  "Rüzgar": [
+   "MAT.7.1.4",
+   "MAT.7.2.1",
+   "MAT.9.1.1"
+  ],
+  "Selin": [],
+  "Tuna": [
+   "MAT.7.2.1"
+  ],
+  "Umut": [
+   "MAT.7.1.4",
+   "MAT.9.2.3"
+  ],
+  "Vera": [
+   "MAT.7.1.4",
+   "MAT.8.1.2"
+  ],
+  "Yağız": [
+   "MAT.9.1.4"
+  ],
+  "Zeynep": [],
+  "Arda": [
+   "MAT.8.1.2"
+  ]
+ }
+}
